@@ -42,7 +42,7 @@ header {
     left: 0;
     width: 100%;
     z-index: 1000;
-    padding: 12px 120px;
+    padding: 12px 50px;
     background: rgba(10, 22, 40, 0.92);
     backdrop-filter: blur(16px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -572,12 +572,15 @@ nav a.active::after {
 /* ----- DOUBLE GRID ----- */
 .double-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 2fr 1fr;
     gap: 24px;
     margin-bottom: 48px;
 }
 .double-grid .section-block-card {
     min-height: 380px;
+}
+.double-grid .agenda-card {
+    min-height: 0;
 }
 .chart-wrapper {
     flex: 1;
@@ -615,37 +618,40 @@ nav a.active::after {
     display: flex;
     flex-direction: column;
 }
+.agenda-card .section-header h2 {
+    font-size: 15px;
+}
 .agenda-list {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    margin-top: 6px;
+    gap: 8px;
+    margin-top: 4px;
 }
 .agenda-item {
     display: flex;
-    gap: 12px;
-    padding: 12px 14px;
-    border-radius: 14px;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
     background: rgba(248, 250, 252, 0.9);
     border: 1px solid rgba(226, 232, 240, 0.8);
 }
 .agenda-date {
-    min-width: 56px;
+    min-width: 44px;
     font-weight: 700;
     color: #2563eb;
-    font-size: 13px;
+    font-size: 11px;
     padding-top: 2px;
 }
 .agenda-item strong {
     display: block;
-    font-size: 14px;
+    font-size: 12.5px;
     color: #0a1628;
     margin-bottom: 2px;
 }
 .agenda-item p {
-    font-size: 12px;
+    font-size: 11px;
     color: #6b7280;
-    line-height: 1.5;
+    line-height: 1.4;
 }
 
 /* ----- PETA ----- */
@@ -962,6 +968,12 @@ footer::before {
 @media (max-width: 1024px) {
     .double-grid {
         grid-template-columns: 1fr;
+    }
+    .double-grid .agenda-card {
+        order: 2;
+    }
+    .double-grid .section-block-card:first-child {
+        order: 1;
     }
     .hero-main h1 {
         font-size: 40px;

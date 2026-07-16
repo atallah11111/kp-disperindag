@@ -282,6 +282,7 @@
                 <div class="chart-wrapper" style="position: relative; height: 250px; width: 100%;">
                     <canvas id="monthlyChart"></canvas>
                 </div>
+                <p class="chart-source">Sumber: jatim.bps.go.id</p>
             </div>
 
             <div class="section-block-card agenda-card">
@@ -349,6 +350,7 @@
                         <div class="growth-badge">▲ 15,2%</div>
                     </div>
                 </div>
+                <p class="chart-source">Sumber: situ.kemendag.go.id</p>
             </div>
         </div>
 

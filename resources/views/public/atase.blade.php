@@ -3,7 +3,6 @@
 @section('title', 'Atase & ITPC - Jatim Melesat')
 
 @section('content')
-    <!-- ===== HERO ===== -->
     <section class="hero-section" style="min-height:360px;padding:80px 0 50px;">
         <div class="hero-bg-glow"></div>
         <div class="particles">

@@ -16,6 +16,30 @@
     
     <!-- Custom CSS (Diarahkan ke folder public/css Anda) -->
     <link rel="stylesheet" href="{{ asset('/css/style.css') }}" />
+    
+    <!-- 🟢 SUNTIKAN CSS GLASSMORPHISM BLUR (LEBIH HALUS) -->
+    <style>
+        header {
+            /* Warna latar belakang digelapkan sedikit agar teks tetap kontras */
+            background: rgba(15, 23, 42, 0.75) !important; 
+            /* Efek Blur diturunkan menjadi 4px agar tembus pandangnya lebih natural */
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            /* Garis tipis transparan di bawah header */
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer {
+            /* Warna latar belakang */
+            background: rgba(15, 23, 42, 0.75) !important;
+            /* Efek Blur diturunkan */
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            /* Garis tipis transparan di atas footer */
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+
     @stack('styles')
     
 </head>
@@ -25,38 +49,36 @@
     <header>
         <div class="header-inner">
             <div class="logo-box">
-                <!-- Gambar diarahkan ke folder public/images Anda -->
                 <img src="{{ asset('/images/jatimprov.png') }}" alt="Pemprov Jatim" class="logo-img" />
                 <img src="{{ asset('/images/logo-melesat.svg') }}" alt="Jatim Melesat" class="logo-img" />
             </div>
-          <nav>
-    <!-- Beranda -->
-    <a href="{{ url('/') }}" class="{{ Request::is('/') ? 'active' : '' }}">Beranda</a>
-    
-    <a href="{{ route('komoditas.index') }}" class="{{ Request::is('komoditas*') ? 'active' : '' }}">Komoditas Ekspor</a>
-    
-    <!-- Link ke Halaman Atase -->
-    <a href="{{ route('public.atase') }}" class="{{ Request::is('atase') ? 'active' : '' }}">Pejabat Atase dan ITPC</a>
-    
-    <div class="nav-dropdown">
-        <a href="#">Layanan</a>
-        <div class="dropdown-menu">
-            <a href="#"><span class="drop-icon">🎧</span> Konsultasi Ekspor</a>
-            <a href="#"><span class="drop-icon">📋</span> Cek HS Code</a>
-            <a href="#"><span class="drop-icon">🎖️</span> Urus COA Online</a>
-            <a href="#"><span class="drop-icon">🔑</span> Perizinan Ekspor</a>
-            <a href="#"><span class="drop-icon">🚢</span> Logistik & Freight</a>
-            <a href="#"><span class="drop-icon">❓</span> Bantuan Panduan</a>
-        </div>
-    </div>
-    
-    <a href="#">Tentang Kami</a>
-</nav>
+            <nav>
+                <!-- Beranda -->
+                <a href="{{ url('/') }}" class="{{ Request::is('/') ? 'active' : '' }}">Beranda</a>
+                
+                <a href="{{ route('komoditas.index') }}" class="{{ Request::is('komoditas*') ? 'active' : '' }}">Komoditas Ekspor</a>
+                
+                <!-- Link ke Halaman Atase -->
+                <a href="{{ route('public.atase') }}" class="{{ Request::is('atase') ? 'active' : '' }}">Pejabat Atase dan ITPC</a>
+                
+                <div class="nav-dropdown">
+                    <a href="#">Layanan</a>
+                    <div class="dropdown-menu">
+                        <a href="#"><span class="drop-icon">🎧</span> Konsultasi Ekspor</a>
+                        <a href="#"><span class="drop-icon">📋</span> Cek HS Code</a>
+                        <a href="#"><span class="drop-icon">🎖️</span> Urus COA Online</a>
+                        <a href="#"><span class="drop-icon">🔑</span> Perizinan Ekspor</a>
+                        <a href="#"><span class="drop-icon">🚢</span> Logistik & Freight</a>
+                        <a href="#"><span class="drop-icon">❓</span> Bantuan Panduan</a>
+                    </div>
+                </div>
+                
+                <a href="#">Tentang Kami</a>
+            </nav>
         </div>
     </header>
 
    <!-- ===== MAIN CONTENT LAYER ===== -->
-    <!-- 🔴 Tambahkan padding-bottom: 80px agar konten terakhir tidak nyangkut di belakang footer -->
     <main style="flex: 1; padding-bottom: 80px;">
         @yield('content')
     </main>

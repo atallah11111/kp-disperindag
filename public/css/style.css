@@ -42,7 +42,7 @@ header {
     left: 0;
     width: 100%;
     z-index: 1000;
-    padding: 12px 50px;
+    padding: 12px 120px;
     background: rgba(10, 22, 40, 0.92);
     backdrop-filter: blur(16px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -1140,12 +1140,4 @@ footer::before {
         padding-bottom: 10px;
     }
 
-}
-/* === CHART SOURCE TEXT === */
-.chart-source {
-    font-size: 11px;
-    color: #94a3b8;
-    text-align: right;
-    margin-top: 8px;
-    font-style: italic;
 }

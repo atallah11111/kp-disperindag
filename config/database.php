@@ -17,7 +17,7 @@ return [
     |
     */
 
-    'default' => env('DB_CONNECTION', 'sqlite'),
+    'default' => env('DB_CONNECTION', 'mysql'),
 
     /*
     |--------------------------------------------------------------------------
@@ -43,14 +43,15 @@ return [
             'synchronous' => null,
             'transaction_mode' => 'DEFERRED',
         ],
-'mysql' => [
+
+        'mysql' => [
             'driver' => 'mysql',
             'url' => env('DB_URL'),
-            'host' => '127.0.0.1',
-            'port' => '3306',
-            'database' => 'disperindag_kp', // ◄■ GANTI dengan nama database Anda di phpMyAdmin
-            'username' => 'root',               // ◄■ GANTI jadi root agar lolos akses denied
-            'password' => '',                   // ◄■ KOSONGKAN (kosong tanpa spasi)
+            'host' => env('DB_HOST', '127.0.0.1'),
+            'port' => env('DB_PORT', '3306'),
+            'database' => env('DB_DATABASE', 'disperindag_kp'),
+            'username' => env('DB_USERNAME', 'root'),
+            'password' => env('DB_PASSWORD', ''),
             'unix_socket' => env('DB_SOCKET', ''),
             'charset' => env('DB_CHARSET', 'utf8mb4'),
             'collation' => env('DB_COLLATION', 'utf8mb4_unicode_ci'),
@@ -66,11 +67,11 @@ return [
         'mariadb' => [
             'driver' => 'mariadb',
             'url' => env('DB_URL'),
-            'host' => '127.0.0.1',
-            'port' => '3306',
-            'database' => 'disperindag_kp', // ◄■ GANTI dengan nama database Anda di phpMyAdmin
-            'username' => 'root',               // ◄■ GANTI jadi root agar lolos akses denied
-            'password' => '',                   // ◄■ KOSONGKAN (kosong tanpa spasi)
+            'host' => env('DB_HOST', '127.0.0.1'),
+            'port' => env('DB_PORT', '3306'),
+            'database' => env('DB_DATABASE', 'disperindag_kp'),
+            'username' => env('DB_USERNAME', 'root'),
+            'password' => env('DB_PASSWORD', ''),
             'unix_socket' => env('DB_SOCKET', ''),
             'charset' => env('DB_CHARSET', 'utf8mb4'),
             'collation' => env('DB_COLLATION', 'utf8mb4_unicode_ci'),
@@ -82,6 +83,7 @@ return [
                 Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
             ]) : [],
         ],
+
         'pgsql' => [
             'driver' => 'pgsql',
             'url' => env('DB_URL'),

@@ -8,40 +8,45 @@
 
 <!-- 🟢 KUSTOMISASI CSS UNTUK MAP, DASHBOARD, VIDEO HERO, & MODAL -->
 <style>
+    /* 🔴 EFEK SCROLL HALUS */
+    html {
+        scroll-behavior: smooth;
+    }
+
     /* === HERO VIDEO BACKGROUND STYLES === */
     .hero-section {
         position: relative;
-        overflow: hidden;
-        min-height: 800px;
+        min-height: 100vh; 
         display: flex;
         align-items: center;
     }
 
+    /* 🔴 UBAH KE FIXED AGAR VIDEO DIAM SAAT DI-SCROLL */
     .hero-video-wrap {
-        position: absolute;
+        position: fixed; 
         top: 0;
         left: 0;
-        width: 100%;
-        height: 100%;
+        width: 100vw;
+        height: 100vh;
         overflow: hidden;
-        z-index: 0;
+        z-index: -2; 
     }
 
     .hero-video-wrap video {
-        min-width: 100%;
-        min-height: 100%;
-        object-fit: cover;
-        transform: scale(1.05);
-    }
-
-    .hero-overlay-dark {
-        position: absolute;
-        top: 0;
-        left: 0;
         width: 100%;
         height: 100%;
+        object-fit: cover;
+    }
+
+    /* 🔴 UBAH KE FIXED AGAR OVERLAY GELAP JUGA DIAM */
+    .hero-overlay-dark {
+        position: fixed; 
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
         background: linear-gradient(to right, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.6) 50%, rgba(15, 23, 42, 0.2) 100%);
-        z-index: 1;
+        z-index: -1; 
     }
 
     /* === MAP STYLES === */
@@ -300,50 +305,107 @@
         color: #475569;
         line-height: 1.6;
     }
+
+    /* === DROPDOWN (SELECT) KUSTOM === */
+    .chart-controls {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .custom-select-wrapper {
+        position: relative;
+        display: inline-block;
+    }
+
+    .chart-controls .year-filter {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        background-color: #f8f9fa;
+        color: #2b2b2b;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        padding: 10px 38px 10px 14px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        outline: none;
+        transition: all 0.2s ease-in-out;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    .custom-select-wrapper::after {
+        content: "▼";
+        font-size: 10px;
+        color: #6b7280;
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+        transition: transform 0.2s ease;
+    }
+
+    .chart-controls .year-filter:hover {
+        background-color: #ffffff;
+        border-color: #9ca3af;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .custom-select-wrapper:hover::after {
+        color: #374151;
+    }
+
+    .chart-controls .year-filter:focus {
+        border-color: #3b82f6;
+        background-color: #ffffff;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+   /* 🔴 MEMBUAT 5 KARTU SEJAJAR PENUH KANAN KIRI (1 BARIS) */
+.country-inner-box {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); 
+    gap: 16px; 
+    width: 100%;
+}
+
+.country-item {
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    text-align: center;
+}
 </style>
 @endpush
 
 @section('content')
 <!-- ===== HERO SECTION ===== -->
 <section class="hero-section">
-    <!-- 🎥 BAGIAN VIDEO -->
     <div class="hero-video-wrap">
         <video autoplay muted loop playsinline poster="{{ asset('images/poster-kapal.jpg') }}">
             <source src="{{ asset('images/vidio.mp4') }}" type="video/mp4">
         </video>
     </div>
 
-    <!-- Overlay Gelap Transparan -->
     <div class="hero-overlay-dark"></div>
 
-    <!-- Konten Teks -->
     <div class="container hero-container">
         <div class="modern-hero">
             <p class="hero-top-text">Portal Ekspor Terpadu Jawa Timur</p>
-
-            <h1 class="hero-title">
-                JATIM <span class="text-gradient">MELESAT</span>
-            </h1>
-
+            <h1 class="hero-title">JATIM <span class="text-gradient">MELESAT</span></h1>
             <p class="hero-subtitle">
                 Akselerasi produk lokal menembus pasar internasional. Kami menghadirkan ekosistem ekspor digital yang terintegrasi, aman, dan berdaya saing global.
             </p>
-
-            <!-- Tags Elegan Tanpa Icon -->
             <div class="tags modern-tags">
                 <span class="tag-item">Jangkauan Global</span>
                 <span class="tag-item">Solusi Digital</span>
                 <span class="tag-item">Kolaborasi B2B</span>
             </div>
-
             <div class="btn-group modern-btn-group">
-                <a href="#" class="btn-modern btn-primary-glow">
-                    Mulai Ekspor Sekarang
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M5 12h14M12 5l7 7-7 7" />
-                    </svg>
-                </a>
-                <a href="#" class="btn-modern btn-glass">
+                <a href="#map-section" class="btn-modern btn-primary-glow">
                     Jelajahi Peluang Pasar
                 </a>
             </div>
@@ -388,18 +450,23 @@
             <div class="section-header">
                 <h2>📊 <span id="chartTitle">Nilai Ekspor</span></h2>
                 <div class="chart-controls">
-                    <select id="indikatorFilter" class="year-filter">
-                        <option value="ekspor" selected>Ekspor</option>
-                        <option value="impor">Impor</option>
-                        <option value="neraca">Neraca</option>
-                    </select>
-                    <select id="yearFilter" class="year-filter">
-                        <option value="2022">2022</option>
-                        <option value="2023">2023</option>
-                        <option value="2024">2024</option>
-                        <option value="2025">2025</option>
-                        <option value="2026" selected>2026</option>
-                    </select>
+                    <div class="custom-select-wrapper">
+                        <select id="indikatorFilter" class="year-filter">
+                            <option value="ekspor" selected>Ekspor</option>
+                            <option value="impor">Impor</option>
+                            <option value="neraca">Neraca</option>
+                        </select>
+                    </div>
+                    
+                    <div class="custom-select-wrapper">
+                        <select id="yearFilter" class="year-filter">
+                            <option value="2022">2022</option>
+                            <option value="2023">2023</option>
+                            <option value="2024">2024</option>
+                            <option value="2025">2025</option>
+                            <option value="2026" selected>2026</option>
+                        </select>
+                    </div>
                 </div>
             </div>
             <div class="chart-wrapper" style="position: relative; height: 250px; width: 100%;">
@@ -410,53 +477,40 @@
         <div class="section-block-card agenda-card">
             <div class="section-header">
                 <h2>🗓️ Agenda Kegiatan</h2>
-                <a href="#" class="link">Lihat Semua ➜</a>
+                <span class="link" style="color: #64748b; font-size: 13px;">Terbaru</span>
             </div>
             <div class="agenda-list">
-                <!-- 🔴 ITEM AGENDA 1 -->
+                <!-- 🔴 PEMBARUAN: Mengambil data dari Object Model ($agenda->kolom) -->
+                @forelse($limitedAgendas as $agenda)
+                @php
+                    $shortDate = $agenda->tanggal;
+                    try {
+                        $d = \Carbon\Carbon::parse($agenda->tanggal);
+                        $shortDate = $d->translatedFormat('d M');
+                    } catch(\Exception $e) {}
+                @endphp
                 <div class="agenda-item"
-                    data-title="Forum Ekspor Jawa Timur"
-                    data-date="10 Juli 2026"
-                    data-desc="Diskusi mendalam mengenai pemetaan pasar potensial, regulasi perdagangan internasional, dan penjajakan kerja sama dagang lintas negara secara B2B."
-                    data-poster="{{ asset('images/poster.jpg') }}">
-                    <div class="agenda-date">10 Jul</div>
+                    data-title="{{ $agenda->judul }}"
+                    data-date="{{ $agenda->tanggal }}"
+                    data-desc="{{ $agenda->deskripsi }} (Bidang: {{ $agenda->bidang }})"
+                    data-poster="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=500&auto=format&fit=crop">
+                    <div class="agenda-date">{{ $shortDate }}</div>
                     <div>
-                        <strong>Forum Ekspor Jawa Timur</strong>
-                        <p>Diskusi pasar potensial dan kerja sama dagang.</p>
+                        <strong>{{ $agenda->judul }}</strong>
+                        <p>{{ strlen($agenda->deskripsi) > 50 ? substr($agenda->deskripsi, 0, 50) . '...' : $agenda->deskripsi }}</p>
                     </div>
                 </div>
-
-                <!-- 🔴 ITEM AGENDA 2 -->
-                <div class="agenda-item"
-                    data-title="Workshop HS Code"
-                    data-date="18 Juli 2026"
-                    data-desc="Pembekalan teknis mendalam mengenai klasifikasi barang dan penentuan HS Code yang akurat untuk mencegah penolakan bea cukai negara tujuan."
-                    data-poster="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=500&auto=format&fit=crop">
-                    <div class="agenda-date">18 Jul</div>
-                    <div>
-                        <strong>Workshop HS Code</strong>
-                        <p>Pembekalan teknis untuk eksportir baru.</p>
-                    </div>
+                @empty
+                <div style="text-align: center; color: #64748b; padding: 20px; font-size: 13px;">
+                    Belum ada agenda kegiatan saat ini.
                 </div>
-
-                <!-- 🔴 ITEM AGENDA 3 -->
-                <div class="agenda-item"
-                    data-title="Rapat B2B Internasional"
-                    data-date="25 Juli 2026"
-                    data-desc="Sesi pertemuan eksklusif (Business to Business) secara luring dan daring mempertemukan produsen unggulan Jatim dengan buyer dari kawasan Asia Timur."
-                    data-poster="https://images.unsplash.com/photo-1556761175-5973dc0f32d7?q=80&w=500&auto=format&fit=crop">
-                    <div class="agenda-date">25 Jul</div>
-                    <div>
-                        <strong>Rapat B2B Internasional</strong>
-                        <p>Pertemuan bisnis dengan mitra dari Asia Timur.</p>
-                    </div>
-                </div>
+                @endforelse
             </div>
         </div>
     </div>
 
-    <!-- INTERAKTIF MAP -->
-    <div class="fade-up" style="margin-bottom:48px; margin-top:30px;">
+    <!-- 🔴 INTERAKTIF MAP -->
+    <div id="map-section" class="fade-up" style="margin-bottom:48px; margin-top:30px; scroll-margin-top: 100px;">
         <div class="section-block-card" style="padding:16px;">
             <div class="section-header" style="margin-bottom: 16px;">
                 <h2>📍 Peta Pasar Potensial</h2>
@@ -465,7 +519,17 @@
 
             <div id="world-map" style="margin-bottom: 24px; height: 400px; border-radius: 10px; z-index: 1; overflow: hidden;"></div>
 
+            <!-- 🔴 DAFTAR 5 NEGARA -->
             <div class="country-inner-box">
+                <!-- Negara 1 -->
+                <div class="country-item">
+                    <span class="fi fi-cn flag"></span>
+                    <h3>Tiongkok</h3>
+                    <div class="badge-potensial">Potensial Tinggi</div>
+                    <div class="currency">USD 3,12 Miliar</div>
+                    <div class="growth-badge">▲ 14,5%</div>
+                </div>
+                <!-- Negara 2 -->
                 <div class="country-item">
                     <span class="fi fi-jp flag"></span>
                     <h3>Jepang</h3>
@@ -473,6 +537,7 @@
                     <div class="currency">USD 2,34 Miliar</div>
                     <div class="growth-badge">▲ 12,3%</div>
                 </div>
+                <!-- Negara 3 -->
                 <div class="country-item">
                     <span class="fi fi-us flag"></span>
                     <h3>Amerika Serikat</h3>
@@ -480,6 +545,15 @@
                     <div class="currency">USD 1,68 Miliar</div>
                     <div class="growth-badge">▲ 8,7%</div>
                 </div>
+                <!-- Negara 4 -->
+                <div class="country-item">
+                    <span class="fi fi-sg flag"></span>
+                    <h3>Singapura</h3>
+                    <div class="badge-potensial">Potensial Tinggi</div>
+                    <div class="currency">USD 1,45 Miliar</div>
+                    <div class="growth-badge">▲ 9,2%</div>
+                </div>
+                <!-- Negara 5 -->
                 <div class="country-item">
                     <span class="fi fi-ae flag"></span>
                     <h3>Uni Emirat Arab</h3>
@@ -512,11 +586,11 @@
 
 <!-- 🟢 SCRIPT UTAMA -->
 <script>
+
     document.addEventListener('DOMContentLoaded', function() {
 
         // ==========================================
         // 0. ANIMASI MUNCUL & COUNTER ANGKA
-        // Format: "$ xxx Jt" (Juta USD)
         // ==========================================
         function animateValue(id, start, end, duration, prefix = '', suffix = '') {
             const obj = document.getElementById(id);
@@ -565,12 +639,9 @@
 
         // ==========================================
         // 1. INISIALISASI CHART.JS (2 DROPDOWN: indikator + tahun)
-        // DUMMY DATA — belum terhubung BPS
         // ==========================================
         const monthLabelsFull = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];
 
-        // Dummy dataset: [indikator][tahun] -> array nilai bulanan (Juta USD)
-        // 2026 cuma tersedia sampai Mei (sesuai data BPS terbaru)
         const dummyData = {
             ekspor: {
                 2022: [140,150,165,158,172,180,190,175,200,210,205,220],
@@ -684,8 +755,11 @@
                 maxZoom: 20
             }).addTo(map);
 
+            // 🔴 TAMBAHAN 5 MARKER NEGARA
+            L.marker([35.8617, 104.1954]).addTo(map).bindPopup('<b>Tiongkok</b><br>Nilai Ekspor: USD 3,12 Miliar');
             L.marker([36.2048, 138.2529]).addTo(map).bindPopup('<b>Jepang</b><br>Nilai Ekspor: USD 2,34 Miliar');
             L.marker([37.0902, -95.7129]).addTo(map).bindPopup('<b>Amerika Serikat</b><br>Nilai Ekspor: USD 1,68 Miliar');
+            L.marker([1.3521, 103.8198]).addTo(map).bindPopup('<b>Singapura</b><br>Nilai Ekspor: USD 1,45 Miliar');
             L.marker([23.4241, 53.8478]).addTo(map).bindPopup('<b>Uni Emirat Arab</b><br>Nilai Ekspor: USD 1,27 Miliar');
         }
 
@@ -701,7 +775,6 @@
         const modalDate = document.getElementById('modalAgendaDate');
         const modalDesc = document.getElementById('modalAgendaDesc');
 
-        // Buka Modal saat Item Agenda Diklik
         agendaItems.forEach(item => {
             item.addEventListener('click', function() {
                 const title = this.getAttribute('data-title');
@@ -721,7 +794,6 @@
             });
         });
 
-        // Fungsi Tutup Modal
         function closeModal() {
             modal.classList.remove('show');
             setTimeout(() => {
@@ -729,10 +801,8 @@
             }, 300);
         }
 
-        // Tutup saat tombol X diklik
         if (closeBtn) closeBtn.addEventListener('click', closeModal);
 
-        // Tutup saat area gelap di luar modal diklik
         window.addEventListener('click', function(event) {
             if (event.target == modal) {
                 closeModal();

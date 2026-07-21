@@ -29,7 +29,9 @@
         .top-navbar { height: 70px; background-color: #fff; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; flex-shrink: 0; }
         .navbar-title { font-size: 18px; font-weight: 700; color: #0f172a; }
         .user-profile { display: flex; align-items: center; gap: 12px; }
-        .user-info text-align: right; { font-size: 14px; }
+        
+        /* 🔴 Typo CSS pada .user-info sudah diperbaiki */
+        .user-info { text-align: right; font-size: 14px; }
         .user-info .name { font-weight: 600; color: #1e293b; }
         .user-info .role { font-size: 12px; color: #64748b; }
         .avatar { width: 40px; height: 40px; background-color: #38bdf8; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
@@ -51,12 +53,12 @@
             <li class="{{ request()->is('admin/dashboard') ? 'active' : '' }}">
                 <a href="{{ url('/admin/dashboard') }}"><i class="fas fa-th-large"></i> Dashboard Overview</a>
             </li>
-            <li class="{{ request()->is('admin/users*') ? 'active' : '' }}">
-                <a href="#"><i class="fas fa-users-cog"></i> Kelola Admin (User)</a>
+            
+            <!-- 🔴 MENU AGENDA SUDAH DISESUAIKAN -->
+            <li class="{{ request()->is('admin/agenda*') ? 'active' : '' }}">
+                <a href="{{ route('admin.agenda') }}"><i class="fas fa-briefcase"></i> Agenda</a>
             </li>
-            <li>
-                <a href="#"><i class="fas fa-briefcase"></i> Data Pejabat Atase</a>
-            </li>
+            
             <li>
                 <a href="#"><i class="fas fa-concierge-bell"></i> Layanan Ekspor</a>
             </li>

@@ -145,8 +145,11 @@ footer {
                 <a href="{{ url('/') }}" class="{{ Request::is('/') ? 'active' : '' }}">Beranda</a>
                 <a href="{{ route('komoditas.index') }}" class="{{ Request::is('komoditas*') ? 'active' : '' }}">Komoditas Ekspor</a>
                 <a href="{{ route('public.atase') }}" class="{{ Request::is('atase') ? 'active' : '' }}">Pejabat Atase dan ITPC</a>
+
+                <a href="#">Cek HS Code</a>
                 
-                <div class="nav-dropdown">
+                {{-- LAYANAN DROPDOWN (hidden, tinggal unhide kalo mau dipake) --}}
+                {{-- <div class="nav-dropdown">
                     <a href="#">Layanan</a>
                     <div class="dropdown-menu">
                         <a href="#"><span class="drop-icon">🎧</span> Konsultasi Ekspor</a>
@@ -156,7 +159,7 @@ footer {
                         <a href="#"><span class="drop-icon">🚢</span> Logistik & Freight</a>
                         <a href="#"><span class="drop-icon">❓</span> Bantuan Panduan</a>
                     </div>
-                </div>
+                </div> --}}
                 
                 <a href="#">Tentang Kami</a>
 

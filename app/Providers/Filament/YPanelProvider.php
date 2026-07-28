@@ -25,8 +25,8 @@ class YPanelProvider extends PanelProvider
         return $panel
             ->default()
             ->id('admin')
-            ->path('admin')
-            
+            // 🔴 URL diubah agar TIDAK BENTROK dengan rute /admin manual Anda
+            ->path('filament-admin') 
             ->colors([
                 'primary' => Color::Amber,
             ])

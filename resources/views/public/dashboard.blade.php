@@ -54,7 +54,7 @@
         z-index: -1; 
     }
 
-    /* === HERO SECTION CONTENT STYLES === */
+    /* === HERO SECTION CONTENT STYLES (REVISI ELEGAN) === */
     .hero-container {
         position: relative;
         z-index: 10;
@@ -70,17 +70,19 @@
     }
 
     .hero-top-text {
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 600;
-        color: #38bdf8;
-        letter-spacing: 1.5px;
+        color: #e0f2fe;
+        letter-spacing: 2px;
         text-transform: uppercase;
-        margin-bottom: 12px;
+        margin-bottom: 16px;
         display: inline-block;
-        padding: 6px 14px;
-        background: rgba(56, 189, 248, 0.1);
+        padding: 6px 18px;
+        background: rgba(255, 255, 255, 0.06);
         border-radius: 50px;
-        border: 1px solid rgba(56, 189, 248, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
     }
 
     .hero-title {
@@ -101,14 +103,14 @@
 
     .hero-subtitle {
         font-size: 1.1rem;
-        color: #94a3b8;
+        color: #cbd5e1;
         line-height: 1.7;
         margin-bottom: 36px;
         font-weight: 400;
         max-width: 580px;
     }
 
-    /* === TAGS ELEGAN === */
+    /* === TAGS ELEGAN (TANPA IKON) === */
     .modern-tags {
         display: flex;
         flex-wrap: wrap;
@@ -120,28 +122,28 @@
     .tag-item {
         display: inline-flex;
         align-items: center;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.12);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
-        padding: 8px 20px;
+        padding: 8px 24px;
         border-radius: 50px;
         color: #f8fafc;
         font-size: 11px;
-        font-weight: 600;
+        font-weight: 500;
         letter-spacing: 1.5px;
         text-transform: uppercase;
-        transition: all 0.3s ease;
+        transition: all 0.4s ease;
     }
 
     .tag-item:hover {
-        background: rgba(255, 255, 255, 0.2);
-        border-color: #ffffff;
-        transform: translateY(-3px);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
     }
 
-    /* === BUTTONS === */
+    /* === BUTTONS ELEGAN === */
     .modern-btn-group {
         display: flex;
         gap: 12px;
@@ -158,22 +160,23 @@
         border-radius: 50px;
         font-size: 14px;
         font-weight: 600;
+        letter-spacing: 0.5px;
         text-decoration: none;
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .btn-primary-glow {
-        background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-        color: #0f172a;
-        font-weight: 700;
-        box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.4);
-        border: 1px solid transparent;
+        background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+        color: #ffffff;
+        font-weight: 600;
+        box-shadow: 0 8px 25px -5px rgba(234, 88, 12, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .btn-primary-glow:hover {
         transform: translateY(-3px);
-        box-shadow: 0 15px 30px -5px rgba(245, 158, 11, 0.6);
-        color: #0f172a;
+        box-shadow: 0 15px 30px -5px rgba(234, 88, 12, 0.6);
+        color: #ffffff;
     }
 
     /* === STATS GRID (GLASSMORPHISM & 3D ICONS) === */
@@ -231,10 +234,11 @@
         opacity: 1;
     }
 
+    /* 🟢 KOTAK IKON DIPERKECIL LAGI */
     .stat-card .icon-shape {
-        width: 48px; /* 🟢 Ukuran kotak ikon diperkecil lagi */
-        height: 48px; /* 🟢 Ukuran kotak ikon diperkecil lagi */
-        border-radius: 12px; /* 🟢 Radius disesuaikan dengan ukuran yang lebih kecil */
+        width: 32px; 
+        height: 32px; 
+        border-radius: 8px; 
         display: flex;
         align-items: center;
         justify-content: center;
@@ -976,19 +980,21 @@
 
     <div class="container hero-container">
         <div class="modern-hero">
-            <span class="hero-top-text">✨ Portal Ekspor Terpadu Jawa Timur</span>
+            <!-- Dihilangkan emoticon & diperlebar spacing agar clean/elegan -->
+            <span class="hero-top-text">Portal Ekspor Terpadu Jawa Timur</span>
             <h1 class="hero-title">JATIM <span class="text-gradient">MELESAT</span></h1>
             <p class="hero-subtitle">
                 Akselerasi produk lokal menembus pasar internasional. Kami menghadirkan ekosistem ekspor digital yang terintegrasi, aman, dan berdaya saing global.
             </p>
+            <!-- Dihilangkan seluruh icon/emoji pada tags -->
             <div class="tags modern-tags">
-                <span class="tag-item">🌍 Jangkauan Global</span>
-                <span class="tag-item">⚡ Solusi Digital</span>
-                <span class="tag-item">🤝 Kolaborasi B2B</span>
+                <span class="tag-item">Jangkauan Global</span>
+                <span class="tag-item">Solusi Digital</span>
+                <span class="tag-item">Kolaborasi B2B</span>
             </div>
             <div class="btn-group modern-btn-group">
                 <a href="#map-section" class="btn-modern btn-primary-glow">
-                    Jelajahi Peluang Pasar ➜
+                    Jelajahi Peluang Pasar
                 </a>
             </div>
         </div>
@@ -1000,40 +1006,43 @@
 
     <!-- STATS -->
     <div class="stats-grid fade-up">
+        <!-- 🟢 KARTU 1: Total Data Ekspor -->
         <div class="stat-card">
             <div class="icon-shape bg-green-3d">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 3v6"></path><path d="M21 3h-6"></path><path d="M10 14L21 3"></path><path d="M14 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"></path>
                 </svg>
             </div>
             <div class="stat-info">
-                <div class="title">Data Ekspor 2026</div>
+                <div class="title">Total Data Ekspor 2026</div>
                 <div class="value" id="counter1">0</div>
                 <div class="trend trend-up">▲ 11,4% <span>Data per-Mei 2026</span></div>
             </div>
         </div>
 
+        <!-- 🟢 KARTU 2: Migas -->
         <div class="stat-card">
             <div class="icon-shape bg-purple-3d">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 21h6"></path><path d="M3 21v-6"></path><path d="M14 10L3 21"></path><path d="M10 3h9a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-9"></path>
                 </svg>
             </div>
             <div class="stat-info">
-                <div class="title">Data Impor 2026</div>
+                <div class="title">Migas 2026</div>
                 <div class="value" id="counter2">0</div>
                 <div class="trend trend-up">▲ 5,6% <span>Data per-Mei 2026</span></div>
             </div>
         </div>
 
+        <!-- 🟢 KARTU 3: Non Migas -->
         <div class="stat-card">
             <div class="icon-shape bg-blue-3d">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 3v18"></path><path d="M3 7h18"></path><path d="M4.5 7l2 10h11l2-10"></path>
                 </svg>
             </div>
             <div class="stat-info">
-                <div class="title">Neraca Ekonomi 2026</div>
+                <div class="title">Non Migas 2026</div>
                 <div class="value" id="counter3">0</div>
                 <div class="trend trend-up">▲ 9,1% <span>Data per-Mei 2026</span></div>
             </div>
@@ -1046,16 +1055,17 @@
             <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
                 <h2 style="margin: 0;">
                     <span class="animated-chart-title">
-                        📊 <span id="chartTitle">Nilai Ekspor</span>
+                        📊 <span id="chartTitle">Data Ekspor (Total)</span>
                         <span class="live-indicator" title="Live Data Active"></span>
                     </span>
                 </h2>
                 <div class="chart-controls">
+                    <!-- 🟢 DROPDOWN REVISI -->
                     <div class="custom-select-wrapper">
                         <select id="indikatorFilter" class="year-filter">
-                            <option value="ekspor" selected>Ekspor</option>
-                            <option value="impor">Impor</option>
-                            <option value="neraca">Neraca</option>
+                            <option value="total" selected>Data Ekspor (Total)</option>
+                            <option value="non_migas">Data Ekspor (Non Migas)</option>
+                            <option value="migas">Data Ekspor (Migas)</option>
                         </select>
                     </div>
                     
@@ -1261,7 +1271,7 @@
         });
 
         // ==========================================
-        // 1. INISIALISASI CHART.JS (WARNA DIPERBARUI)
+        // 1. INISIALISASI CHART.JS (LOGIKA DROPDOWN DIPERBARUI)
         // ==========================================
         const monthLabelsFull = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];
 
@@ -1272,27 +1282,13 @@
                 2024: { total: [150, 180, 210, 190, 240, 220, 280, 310, 290, 330, 350, 400], migas: [21, 25, 30, 27, 34, 31, 40, 44, 41, 47, 50, 58], nonMigas: [129, 155, 180, 163, 206, 189, 240, 266, 249, 283, 300, 342] },
                 2025: { total: [160, 190, 225, 205, 255, 235, 300, 330, 310, 350, 375, 420], migas: [23, 27, 32, 29, 36, 33, 43, 47, 44, 50, 53, 60], nonMigas: [137, 163, 193, 176, 219, 202, 257, 283, 266, 300, 322, 360] },
                 2026: { total: [175, 205, 240, 220, 270], migas: [25, 29, 34, 31, 38], nonMigas: [150, 176, 206, 189, 232] }
-            },
-            impor: {
-                2022: { total: [110, 118, 130, 125, 140, 135, 150, 145, 160, 155, 165, 170], migas: [30, 32, 35, 34, 38, 36, 41, 39, 43, 42, 45, 46], nonMigas: [80, 86, 95, 91, 102, 99, 109, 106, 117, 113, 120, 124] },
-                2023: { total: [120, 128, 140, 132, 148, 142, 158, 150, 168, 162, 172, 178], migas: [33, 35, 38, 36, 40, 39, 43, 41, 46, 44, 47, 48], nonMigas: [87, 93, 102, 96, 108, 103, 115, 109, 122, 118, 125, 130] },
-                2024: { total: [125, 135, 148, 140, 158, 150, 168, 160, 178, 170, 182, 190], migas: [34, 37, 40, 38, 43, 41, 46, 44, 49, 46, 50, 52], nonMigas: [91, 98, 108, 102, 115, 109, 122, 116, 129, 124, 132, 138] },
-                2025: { total: [130, 142, 155, 146, 165, 158, 175, 168, 185, 178, 190, 198], migas: [35, 39, 42, 40, 45, 43, 48, 46, 51, 49, 52, 54], nonMigas: [95, 103, 113, 106, 120, 115, 127, 122, 134, 129, 138, 144] },
-                2026: { total: [138, 150, 162, 153, 172], migas: [38, 41, 44, 42, 47], nonMigas: [100, 109, 118, 111, 125] }
-            },
-            neraca: {
-                2022: { total: [30, 32, 35, 33, 32, 45, 40, 30, 40, 55, 40, 50], migas: [-10, -10, -10, -11, -12, -8, -11, -12, -11, -7, -12, -10], nonMigas: [40, 42, 45, 44, 44, 53, 51, 42, 51, 62, 52, 60] },
-                2023: { total: [35, 34, 38, 38, 37, 53, 47, 40, 47, 63, 48, 57], migas: [-11, -12, -12, -11, -13, -10, -12, -13, -13, -10, -14, -13], nonMigas: [46, 46, 50, 49, 50, 63, 59, 53, 60, 73, 62, 70] },
-                2024: { total: [25, 45, 62, 50, 82, 70, 112, 150, 112, 160, 168, 210], migas: [-13, -12, -10, -11, -9, -10, -6, -5, -8, 1, 0, 6], nonMigas: [38, 57, 72, 61, 91, 80, 118, 155, 120, 159, 168, 204] },
-                2025: { total: [30, 48, 70, 59, 90, 77, 125, 162, 125, 172, 185, 222], migas: [-12, -12, -10, -11, -9, -10, -5, -4, -7, 1, 1, 6], nonMigas: [42, 60, 80, 70, 99, 87, 130, 166, 132, 171, 184, 216] },
-                2026: { total: [37, 55, 78, 67, 98], migas: [-13, -12, -10, -11, -9], nonMigas: [50, 67, 88, 78, 107] }
             }
         };
 
         const indikatorLabel = {
-            ekspor: 'Nilai Ekspor',
-            impor: 'Nilai Impor',
-            neraca: 'Neraca Perdagangan'
+            total: 'Data Ekspor (Total)',
+            non_migas: 'Data Ekspor (Non Migas)',
+            migas: 'Data Ekspor (Migas)'
         };
 
         const ctx = document.getElementById('monthlyChart');
@@ -1303,67 +1299,89 @@
 
         function renderChart() {
             if (!ctx || typeof Chart === 'undefined') return;
-            const indikator = indikatorSelect ? indikatorSelect.value : 'ekspor';
+            const indikator = indikatorSelect ? indikatorSelect.value : 'total';
             const tahun = yearSelect ? yearSelect.value : '2026';
 
-            const dataObj = (dummyData[indikator] && dummyData[indikator][tahun]) || {
-                total: [], migas: [], nonMigas: []
-            };
-            const labels = monthLabelsFull.slice(0, dataObj.total.length);
+            // Base data selalu menggunakan "ekspor"
+            const baseData = (dummyData.ekspor && dummyData.ekspor[tahun]) || { total: [], migas: [], nonMigas: [] };
+            const labels = monthLabelsFull.slice(0, baseData.total.length);
 
-            if (chartTitleEl) chartTitleEl.textContent = indikatorLabel[indikator] || 'Nilai Ekspor';
+            if (chartTitleEl) chartTitleEl.textContent = indikatorLabel[indikator] || 'Data Ekspor (Total)';
 
             const canvasCtx = ctx.getContext('2d');
             
-            // 🔴 Gradien Ungu Violet Modern untuk Total (Akan sangat kontras dengan Hijau dan Oranye)
             const gradientTotal = canvasCtx.createLinearGradient(0, 0, 0, 340);
             gradientTotal.addColorStop(0, 'rgba(139, 92, 246, 0.25)');
             gradientTotal.addColorStop(1, 'rgba(139, 92, 246, 0.0)');
 
-            const datasetsConfig = [{
-                    label: (indikatorLabel[indikator] || '') + ' Total',
-                    data: dataObj.total,
-                    borderColor: '#8b5cf6', // Ungu Violet Elegan
-                    backgroundColor: gradientTotal,
-                    borderWidth: 3.5,
-                    pointBackgroundColor: '#ffffff',
-                    pointBorderColor: '#8b5cf6',
-                    pointBorderWidth: 2,
-                    pointRadius: 5,
-                    pointHoverRadius: 7,
-                    fill: true,
-                    tension: 0.4
-                },
-                {
-                    label: 'Non-Migas',
-                    data: dataObj.nonMigas,
-                    borderColor: '#10b981', // Hijau Zamrud (Kontras dengan Ungu)
-                    backgroundColor: 'transparent',
-                    borderWidth: 2.5,
-                    pointBackgroundColor: '#ffffff',
-                    pointBorderColor: '#10b981',
-                    pointBorderWidth: 2,
-                    pointRadius: 4,
-                    pointHoverRadius: 6,
-                    fill: false,
-                    tension: 0.4
-                },
-                {
-                    label: 'Migas',
-                    data: dataObj.migas,
-                    borderColor: '#f59e0b', // Oranye Emas
-                    backgroundColor: 'transparent',
-                    borderWidth: 2.5,
-                    borderDash: [6, 6],
-                    pointBackgroundColor: '#ffffff',
-                    pointBorderColor: '#f59e0b',
-                    pointBorderWidth: 2,
-                    pointRadius: 4,
-                    pointHoverRadius: 6,
-                    fill: false,
-                    tension: 0.4
-                }
-            ];
+            let datasetsConfig = [];
+
+            // 🟢 Tampilkan baris yang sesuai dengan dropdown pilihan
+            if (indikator === 'total') {
+                datasetsConfig = [
+                    {
+                        label: 'Total Ekspor',
+                        data: baseData.total,
+                        borderColor: '#8b5cf6',
+                        backgroundColor: gradientTotal,
+                        borderWidth: 3.5,
+                        pointBackgroundColor: '#ffffff',
+                        pointBorderColor: '#8b5cf6',
+                        pointBorderWidth: 2, pointRadius: 5, pointHoverRadius: 7,
+                        fill: true, tension: 0.4
+                    },
+                    {
+                        label: 'Non-Migas',
+                        data: baseData.nonMigas,
+                        borderColor: '#10b981',
+                        backgroundColor: 'transparent',
+                        borderWidth: 2.5,
+                        pointBackgroundColor: '#ffffff',
+                        pointBorderColor: '#10b981',
+                        pointBorderWidth: 2, pointRadius: 4, pointHoverRadius: 6,
+                        fill: false, tension: 0.4
+                    },
+                    {
+                        label: 'Migas',
+                        data: baseData.migas,
+                        borderColor: '#f59e0b',
+                        backgroundColor: 'transparent',
+                        borderWidth: 2.5, borderDash: [6, 6],
+                        pointBackgroundColor: '#ffffff',
+                        pointBorderColor: '#f59e0b',
+                        pointBorderWidth: 2, pointRadius: 4, pointHoverRadius: 6,
+                        fill: false, tension: 0.4
+                    }
+                ];
+            } else if (indikator === 'non_migas') {
+                datasetsConfig = [
+                    {
+                        label: 'Data Ekspor (Non Migas)',
+                        data: baseData.nonMigas,
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.15)',
+                        borderWidth: 3.5,
+                        pointBackgroundColor: '#ffffff',
+                        pointBorderColor: '#10b981',
+                        pointBorderWidth: 2, pointRadius: 5, pointHoverRadius: 7,
+                        fill: true, tension: 0.4
+                    }
+                ];
+            } else if (indikator === 'migas') {
+                datasetsConfig = [
+                    {
+                        label: 'Data Ekspor (Migas)',
+                        data: baseData.migas,
+                        borderColor: '#f59e0b',
+                        backgroundColor: 'rgba(245, 158, 11, 0.15)',
+                        borderWidth: 3.5,
+                        pointBackgroundColor: '#ffffff',
+                        pointBorderColor: '#f59e0b',
+                        pointBorderWidth: 2, pointRadius: 5, pointHoverRadius: 7,
+                        fill: true, tension: 0.4
+                    }
+                ];
+            }
 
             if (monthlyChart) {
                 monthlyChart.data.labels = labels;

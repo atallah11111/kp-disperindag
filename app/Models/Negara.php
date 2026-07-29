@@ -10,11 +10,15 @@ class Negara extends Model
     use HasFactory;
 
     // PASTIKAN SEMUA KOLOM INI DITULIS DI SINI
+    protected $table = 'negara';
+
     protected $fillable = [
         'nama_negara',
+        'kode_alpha2',
+        'kode_alpha3',
         'lat',
-        'ing',
-        'gambar'
+        'lng',
+        'gambar',
     ];
 
     public function products()

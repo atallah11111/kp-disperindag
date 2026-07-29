@@ -10,8 +10,8 @@ return new class extends Migration
     {
         Schema::create('regulasi_syarat_mutu', function (Blueprint $table) {
             $table->integer('id', true);
-            $table->integer('produk_id');
-            $table->integer('negara_id');
+            $table->unsignedBigInteger('produk_id');
+            $table->unsignedBigInteger('negara_id');
             $table->string('slug', 255)->unique();
             $table->string('link_detail', 500)->nullable();
             $table->string('source_url', 500)->nullable();

@@ -9,10 +9,16 @@ class Product extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['negara_id', 'nama_product', 'gambar'];
+    protected $table = 'produk';
+
+    protected $fillable = [
+        'negara_id',
+        'nama_produk',
+        'gambar',
+    ];
 
     public function negara()
     {
-        return $this->belongsTo(Negara::class);
+        return $this->belongsTo(Negara::class, 'negara_id');
     }
 }

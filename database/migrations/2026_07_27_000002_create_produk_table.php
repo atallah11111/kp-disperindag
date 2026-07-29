@@ -9,8 +9,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('produk', function (Blueprint $table) {
-            $table->integer('id', true);
-            $table->string('nama_produk', 150)->unique();
+            $table->id();
+            $table->unsignedBigInteger('negara_id')->nullable();
+            $table->string('nama_produk')->unique();
+            $table->string('gambar')->nullable();
+            $table->timestamps();
+
+            $table->foreign('negara_id')->references('id')->on('negara')->nullOnDelete();
         });
     }
 

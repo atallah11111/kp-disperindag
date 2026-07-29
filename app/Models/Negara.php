@@ -21,6 +21,15 @@ class Negara extends Model
         'gambar',
     ];
 
+    protected $appends = [
+        'flag_class',
+    ];
+
+    public function getFlagClassAttribute(): string
+    {
+        return 'fi fi-'.strtolower($this->kode_alpha2);
+    }
+
     public function products()
     {
         return $this->hasMany(Product::class);

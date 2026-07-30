@@ -18,6 +18,7 @@ class Negara extends Model
         'kode_alpha3',
         'lat',
         'lng',
+        'nama_negara_id',
         'gambar',
     ];
 

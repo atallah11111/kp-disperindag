@@ -1006,7 +1006,7 @@
 
     <!-- STATS -->
     <div class="stats-grid fade-up">
-        <!-- 🟢 KARTU 1: Total Data Ekspor -->
+        <!-- 🟢 KARTU 1:  Data Ekspor -->
         <div class="stat-card">
             <div class="icon-shape bg-green-3d">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1014,7 +1014,7 @@
                 </svg>
             </div>
             <div class="stat-info">
-                <div class="title">Total Data Ekspor 2026</div>
+                <div class="title"> Data Ekspor 2026</div>
                 <div class="value" id="counter1">0</div>
                 <div class="trend trend-up">▲ 11,4% <span>Data per-Mei 2026</span></div>
             </div>
@@ -1055,19 +1055,12 @@
             <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
                 <h2 style="margin: 0;">
                     <span class="animated-chart-title">
-                        📊 <span id="chartTitle">Data Ekspor (Total)</span>
+                        📊 <span id="chartTitle">Data Ekspor </span>
                         <span class="live-indicator" title="Live Data Active"></span>
                     </span>
                 </h2>
                 <div class="chart-controls">
-                    <!-- 🟢 DROPDOWN REVISI -->
-                    <div class="custom-select-wrapper">
-                        <select id="indikatorFilter" class="year-filter">
-                            <option value="total" selected>Data Ekspor (Total)</option>
-                            <option value="non_migas">Data Ekspor (Non Migas)</option>
-                            <option value="migas">Data Ekspor (Migas)</option>
-                        </select>
-                    </div>
+                    <!-- Dropdown indikator telah dihapus -->
                     
                     <div class="custom-select-wrapper">
                         <select id="yearFilter" class="year-filter">
@@ -1286,7 +1279,7 @@
         };
 
         const indikatorLabel = {
-            total: 'Data Ekspor (Total)',
+            total: 'Data Ekspor ',
             non_migas: 'Data Ekspor (Non Migas)',
             migas: 'Data Ekspor (Migas)'
         };
@@ -1344,11 +1337,11 @@
                     {
                         label: 'Migas',
                         data: baseData.migas,
-                        borderColor: '#f59e0b',
+                        borderColor: '#ef4444',
                         backgroundColor: 'transparent',
-                        borderWidth: 2.5, borderDash: [6, 6],
+                        borderWidth: 2.5,
                         pointBackgroundColor: '#ffffff',
-                        pointBorderColor: '#f59e0b',
+                        pointBorderColor: '#ef4444',
                         pointBorderWidth: 2, pointRadius: 4, pointHoverRadius: 6,
                         fill: false, tension: 0.4
                     }
@@ -1372,11 +1365,11 @@
                     {
                         label: 'Data Ekspor (Migas)',
                         data: baseData.migas,
-                        borderColor: '#f59e0b',
-                        backgroundColor: 'rgba(245, 158, 11, 0.15)',
+                        borderColor: '#ef4444',
+                        backgroundColor: 'rgba(239, 68, 68, 0.15)',
                         borderWidth: 3.5,
                         pointBackgroundColor: '#ffffff',
-                        pointBorderColor: '#f59e0b',
+                        pointBorderColor: '#ef4444',
                         pointBorderWidth: 2, pointRadius: 5, pointHoverRadius: 7,
                         fill: true, tension: 0.4
                     }
@@ -1611,6 +1604,6 @@
     });
 </script>
 
-<!-- Script cadangan dari public/js -->
+<!-- Script cadangan dari public/js -- >
 <script src="{{ asset('js/script.js') }}"></script>
 @endpush

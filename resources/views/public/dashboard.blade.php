@@ -319,6 +319,11 @@
         background: rgba(16, 185, 129, 0.1);
     }
 
+    .stat-card .trend-neutral {
+        color: #64748b;
+        background: rgba(100, 116, 139, 0.1);
+    }
+
     .stat-card .trend span {
         color: #64748b;
         font-weight: 500;
@@ -1005,8 +1010,49 @@
 <div class="container wrapper" style="padding-bottom: 50px; position: relative; z-index: 10; margin-top: -40px;">
 
     <!-- STATS -->
+    @php
+        $namaBulan = [
+            1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April', 5 => 'Mei',
+            6 => 'Juni', 7 => 'Juli', 8 => 'Agustus', 9 => 'September', 10 => 'Oktober',
+            11 => 'November', 12 => 'Desember',
+        ];
+        $captionText = $latestYear && $latestMonth
+            ? 'Data per-' . ($namaBulan[$latestMonth] ?? '') . ' ' . $latestYear
+            : 'Data belum tersedia';
+
+        $statCard = function ($category) use ($exportStats, $captionText) {
+            $stats = $exportStats[$category] ?? null;
+            $growth = $stats['growth'] ?? null;
+
+            if ($growth === null) {
+                $class = 'trend trend-neutral';
+                $arrow = '';
+                $growthText = 'Data pembanding belum tersedia';
+            } elseif ($growth >= 0) {
+                $class = 'trend trend-up';
+                $arrow = '▲';
+                $growthText = number_format(abs($growth), 1, ',', '.') . '%';
+            } else {
+                $class = 'trend trend-down';
+                $arrow = '▼';
+                $growthText = number_format(abs($growth), 1, ',', '.') . '%';
+            }
+
+            return [
+                'class' => $class,
+                'arrow' => $arrow,
+                'growthText' => $growthText,
+                'value' => (int) round($stats['current'] ?? 0),
+            ];
+        };
+
+        $totalCard = $statCard('total');
+        $migasCard = $statCard('migas');
+        $nonMigasCard = $statCard('non_migas');
+    @endphp
+
     <div class="stats-grid fade-up">
-        <!-- 🟢 KARTU 1:  Data Ekspor -->
+        <!-- 🟢 KARTU 1: Data Ekspor -->
         <div class="stat-card">
             <div class="icon-shape bg-green-3d">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1014,9 +1060,9 @@
                 </svg>
             </div>
             <div class="stat-info">
-                <div class="title"> Data Ekspor 2026</div>
+                <div class="title">Data Ekspor {{ $latestYear }}</div>
                 <div class="value" id="counter1">0</div>
-                <div class="trend trend-up">▲ 11,4% <span>Data per-Mei 2026</span></div>
+                <div class="{{ $totalCard['class'] }}">{{ $totalCard['arrow'] }} {{ $totalCard['growthText'] }} <span>{{ $captionText }}</span></div>
             </div>
         </div>
 
@@ -1028,9 +1074,9 @@
                 </svg>
             </div>
             <div class="stat-info">
-                <div class="title">Migas 2026</div>
+                <div class="title">Migas {{ $latestYear }}</div>
                 <div class="value" id="counter2">0</div>
-                <div class="trend trend-up">▲ 5,6% <span>Data per-Mei 2026</span></div>
+                <div class="{{ $migasCard['class'] }}">{{ $migasCard['arrow'] }} {{ $migasCard['growthText'] }} <span>{{ $captionText }}</span></div>
             </div>
         </div>
 
@@ -1042,9 +1088,9 @@
                 </svg>
             </div>
             <div class="stat-info">
-                <div class="title">Non Migas 2026</div>
+                <div class="title">Non Migas {{ $latestYear }}</div>
                 <div class="value" id="counter3">0</div>
-                <div class="trend trend-up">▲ 9,1% <span>Data per-Mei 2026</span></div>
+                <div class="{{ $nonMigasCard['class'] }}">{{ $nonMigasCard['arrow'] }} {{ $nonMigasCard['growthText'] }} <span>{{ $captionText }}</span></div>
             </div>
         </div>
     </div>
@@ -1246,9 +1292,9 @@
                     entry.target.style.transform = 'translateY(0)';
 
                     if (entry.target.classList.contains('stats-grid')) {
-                        animateValue("counter1", 0, 1240, 2000, "$ ", " Juta");
-                        animateValue("counter2", 0, 980, 2000, "$ ", " Juta");
-                        animateValue("counter3", 0, 260, 2000, "$ ", " Juta");
+                        animateValue("counter1", 0, {{ (int) round($totalCard['value'] ?? 0) }}, 2000, "$ ", " Juta");
+                        animateValue("counter2", 0, {{ (int) round($migasCard['value'] ?? 0) }}, 2000, "$ ", " Juta");
+                        animateValue("counter3", 0, {{ (int) round($nonMigasCard['value'] ?? 0) }}, 2000, "$ ", " Juta");
                     }
                     observer.unobserve(entry.target);
                 }

@@ -519,6 +519,9 @@ nav a.active::after {
 .trend-down {
     color: #dc2626;
 }
+.trend-neutral {
+    color: #64748b;
+}
 .trend span {
     color: #9ca3af;
     font-weight: 400;

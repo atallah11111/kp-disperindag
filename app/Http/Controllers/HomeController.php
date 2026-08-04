@@ -10,9 +10,12 @@ class HomeController extends Controller
 {
     public function index()
     {
+        $currentYear = now()->year;
+        $candidateYears = range($currentYear, $currentYear - 4); // 5 tahun terakhir dari sekarang
+
         $years = BpsIndikator::query()
             ->where('indikator', 'ekspor')
-            ->where('tahun', '>=', 2022)
+            ->whereIn('tahun', $candidateYears)
             ->distinct()
             ->orderByDesc('tahun')
             ->pluck('tahun');
@@ -57,28 +60,38 @@ class HomeController extends Controller
             ]];
         });
 
-        $chartData = [
-            'labels' => $latestMonth ? range(1, $latestMonth) : [],
-            'datasets' => collect($categories)->mapWithKeys(fn ($category) => [$category => []])->all(),
-        ];
+        $allRows = BpsIndikator::query()
+            ->where('indikator', 'ekspor')
+            ->whereIn('tahun', $years)
+            ->whereIn('kategori', $categories)
+            ->orderBy('tahun')
+            ->orderBy('bulan')
+            ->get(['tahun', 'kategori', 'bulan', 'nilai'])
+            ->groupBy('tahun');
 
-        if ($latestYear && $latestMonth) {
-            $chartRows = BpsIndikator::query()
-                ->where('indikator', 'ekspor')
-                ->where('tahun', $latestYear)
-                ->whereIn('kategori', $categories)
-                ->whereBetween('bulan', [1, $latestMonth])
-                ->orderBy('bulan')
-                ->get(['kategori', 'bulan', 'nilai']);
+        $allYearsChartData = [];
+
+        foreach ($years as $year) {
+            $yearRows = $allRows->get($year, collect());
+            $maxMonth = $yearRows->max('bulan') ?? 0;
+            $labels = $maxMonth ? range(1, $maxMonth) : [];
+            $datasets = [];
 
             foreach ($categories as $category) {
-                $values = $chartRows->where('kategori', $category)->keyBy('bulan');
+                $values = $yearRows->where('kategori', $category)->keyBy('bulan');
 
-                $chartData['datasets'][$category] = collect($chartData['labels'])
+                $datasets[$category] = collect($labels)
                     ->map(fn ($month) => (float) ($values[$month]->nilai ?? 0))
                     ->all();
             }
+
+            $allYearsChartData[$year] = compact('labels', 'datasets');
         }
+
+        $chartData = $allYearsChartData[$latestYear] ?? [
+            'labels' => [],
+            'datasets' => collect($categories)->mapWithKeys(fn ($category) => [$category => []])->all(),
+        ];
 
         $limitedAgendas = Agenda::all()
             ->filter(function ($agenda) {
@@ -103,6 +116,7 @@ class HomeController extends Controller
             'latestMonth',
             'exportStats',
             'chartData',
+            'allYearsChartData',
             'limitedAgendas'
         ));
     }

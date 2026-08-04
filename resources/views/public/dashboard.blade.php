@@ -1110,11 +1110,9 @@
                     
                     <div class="custom-select-wrapper">
                         <select id="yearFilter" class="year-filter">
-                            <option value="2022">2022</option>
-                            <option value="2023">2023</option>
-                            <option value="2024">2024</option>
-                            <option value="2025">2025</option>
-                            <option value="2026" selected>2026</option>
+                            @foreach ($years as $year)
+                                <option value="{{ $year }}" {{ $year == $latestYear ? 'selected' : '' }}>{{ $year }}</option>
+                            @endforeach
                         </select>
                     </div>
                 </div>
@@ -1314,15 +1312,7 @@
         // ==========================================
         const monthLabelsFull = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];
 
-        const dummyData = {
-            ekspor: {
-                2022: { total: [140, 150, 165, 158, 172, 180, 190, 175, 200, 210, 205, 220], migas: [20, 22, 25, 23, 26, 28, 30, 27, 32, 35, 33, 36], nonMigas: [120, 128, 140, 135, 146, 152, 160, 148, 168, 175, 172, 184] },
-                2023: { total: [155, 162, 178, 170, 185, 195, 205, 190, 215, 225, 220, 235], migas: [22, 23, 26, 25, 27, 29, 31, 28, 33, 34, 33, 35], nonMigas: [133, 139, 152, 145, 158, 166, 174, 162, 182, 191, 187, 200] },
-                2024: { total: [150, 180, 210, 190, 240, 220, 280, 310, 290, 330, 350, 400], migas: [21, 25, 30, 27, 34, 31, 40, 44, 41, 47, 50, 58], nonMigas: [129, 155, 180, 163, 206, 189, 240, 266, 249, 283, 300, 342] },
-                2025: { total: [160, 190, 225, 205, 255, 235, 300, 330, 310, 350, 375, 420], migas: [23, 27, 32, 29, 36, 33, 43, 47, 44, 50, 53, 60], nonMigas: [137, 163, 193, 176, 219, 202, 257, 283, 266, 300, 322, 360] },
-                2026: { total: [175, 205, 240, 220, 270], migas: [25, 29, 34, 31, 38], nonMigas: [150, 176, 206, 189, 232] }
-            }
-        };
+        const allYearsData = @json($allYearsChartData);
 
         const indikatorLabel = {
             total: 'Data Ekspor ',
@@ -1339,11 +1329,15 @@
         function renderChart() {
             if (!ctx || typeof Chart === 'undefined') return;
             const indikator = indikatorSelect ? indikatorSelect.value : 'total';
-            const tahun = yearSelect ? yearSelect.value : '2026';
+            const tahun = yearSelect ? yearSelect.value : '{{ $latestYear }}';
 
-            // Base data selalu menggunakan "ekspor"
-            const baseData = (dummyData.ekspor && dummyData.ekspor[tahun]) || { total: [], migas: [], nonMigas: [] };
-            const labels = monthLabelsFull.slice(0, baseData.total.length);
+            const yearData = allYearsData[tahun] || { labels: [], datasets: { total: [], migas: [], non_migas: [] } };
+            const baseData = {
+                total: yearData.datasets.total || [],
+                migas: yearData.datasets.migas || [],
+                nonMigas: yearData.datasets.non_migas || []
+            };
+            const labels = yearData.labels.map(bulan => monthLabelsFull[bulan - 1]);
 
             if (chartTitleEl) chartTitleEl.textContent = indikatorLabel[indikator] || 'Data Ekspor (Total)';
 

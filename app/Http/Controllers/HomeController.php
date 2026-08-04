@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Agenda;
 use App\Models\BpsIndikator;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class HomeController extends Controller
 {
@@ -93,6 +94,34 @@ class HomeController extends Controller
             'datasets' => collect($categories)->mapWithKeys(fn ($category) => [$category => []])->all(),
         ];
 
+        $topNegaraExport = DB::table('regulasi_syarat_mutu')
+            ->join('negara', 'negara.id', '=', 'regulasi_syarat_mutu.negara_id')
+            ->whereNotNull('regulasi_syarat_mutu.negara_id')
+            ->select([
+                'negara.id',
+                'negara.nama_negara',
+                'negara.nama_negara_id',
+                'negara.kode_alpha2',
+                'negara.lat',
+                'negara.lng',
+            ])
+            ->selectRaw('COUNT(DISTINCT regulasi_syarat_mutu.produk_id) as jumlah_produk')
+            ->groupBy('negara.id', 'negara.nama_negara', 'negara.nama_negara_id', 'negara.kode_alpha2', 'negara.lat', 'negara.lng')
+            ->orderByDesc('jumlah_produk')
+            ->limit(5)
+            ->get()
+            ->map(function ($negara) {
+                return [
+                    'id' => $negara->id,
+                    'nama_negara' => $negara->nama_negara,
+                    'nama_negara_id' => $negara->nama_negara_id,
+                    'kode_alpha2' => $negara->kode_alpha2,
+                    'lat' => (float) $negara->lat,
+                    'lng' => (float) $negara->lng,
+                    'jumlah_produk' => (int) $negara->jumlah_produk,
+                ];
+            });
+
         $limitedAgendas = Agenda::all()
             ->filter(function ($agenda) {
                 try {
@@ -117,6 +146,7 @@ class HomeController extends Controller
             'exportStats',
             'chartData',
             'allYearsChartData',
+            'topNegaraExport',
             'limitedAgendas'
         ));
     }

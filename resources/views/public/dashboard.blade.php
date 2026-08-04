@@ -953,21 +953,12 @@
         box-shadow: 0 2px 5px rgba(22, 101, 52, 0.08);
     }
 
-    .country-item .currency {
+    .country-item .jumlah-produk {
         font-size: 0.9rem;
         font-weight: 700;
         color: #7c3aed;
         margin-bottom: 6px;
         letter-spacing: -0.2px;
-    }
-
-    .country-item .growth-badge {
-        font-size: 11px;
-        font-weight: 800;
-        color: #059669;
-        background: rgba(16, 185, 129, 0.1);
-        padding: 2px 8px;
-        border-radius: 6px;
     }
 </style>
 @endpush
@@ -1183,43 +1174,16 @@
 
             <div id="world-map" style="margin-bottom: 24px; height: 420px; border-radius: 16px; z-index: 1; overflow: hidden;"></div>
 
-            <!-- DAFTAR 5 NEGARA -->
+            <!-- DAFTAR NEGARA -->
             <div class="country-inner-box">
-                <div class="country-item">
-                    <span class="fi fi-cn flag"></span>
-                    <h3>Tiongkok</h3>
-                    <div class="badge-potensial">Potensial Tinggi</div>
-                    <div class="currency">USD 3,12 Miliar</div>
-                    <div class="growth-badge">▲ 14,5%</div>
-                </div>
-                <div class="country-item">
-                    <span class="fi fi-jp flag"></span>
-                    <h3>Jepang</h3>
-                    <div class="badge-potensial">Potensial Tinggi</div>
-                    <div class="currency">USD 2,34 Miliar</div>
-                    <div class="growth-badge">▲ 12,3%</div>
-                </div>
-                <div class="country-item">
-                    <span class="fi fi-us flag"></span>
-                    <h3>Amerika Serikat</h3>
-                    <div class="badge-potensial">Potensial Tinggi</div>
-                    <div class="currency">USD 1,68 Miliar</div>
-                    <div class="growth-badge">▲ 8,7%</div>
-                </div>
-                <div class="country-item">
-                    <span class="fi fi-sg flag"></span>
-                    <h3>Singapura</h3>
-                    <div class="badge-potensial">Potensial Tinggi</div>
-                    <div class="currency">USD 1,45 Miliar</div>
-                    <div class="growth-badge">▲ 9,2%</div>
-                </div>
-                <div class="country-item">
-                    <span class="fi fi-ae flag"></span>
-                    <h3>Uni Emirat Arab</h3>
-                    <div class="badge-potensial">Potensial Tinggi</div>
-                    <div class="currency">USD 1,27 Miliar</div>
-                    <div class="growth-badge">▲ 15,2%</div>
-                </div>
+                @foreach ($topNegaraExport as $index => $negara)
+                    <div class="country-item @if($index === 0) active @endif">
+                        <span class="fi fi-{{ strtolower($negara['kode_alpha2']) }} flag"></span>
+                        <h3>{{ $negara['nama_negara_id'] }}</h3>
+                        <div class="badge-potensial">Potensial Tinggi</div>
+                        <div class="jumlah-produk">{{ $negara['jumlah_produk'] }} Komoditas</div>
+                    </div>
+                @endforeach
             </div>
         </div>
     </div>
@@ -1544,18 +1508,17 @@
                 });
             };
 
-            const marketData = [
-                { coords: [35.8617, 104.1954], name: 'Tiongkok', value: 'USD 3,12 Miliar' },
-                { coords: [36.2048, 138.2529], name: 'Jepang', value: 'USD 2,34 Miliar' },
-                { coords: [37.0902, -95.7129], name: 'Amerika Serikat', value: 'USD 1,68 Miliar' },
-                { coords: [1.3521, 103.8198], name: 'Singapura', value: 'USD 1,45 Miliar' },
-                { coords: [23.4241, 53.8478], name: 'Uni Emirat Arab', value: 'USD 1,27 Miliar' }
-            ];
+            const topNegaraExportData = @json($topNegaraExport);
+            const marketData = topNegaraExportData.map(negara => ({
+                coords: [negara.lat, negara.lng],
+                name: negara.nama_negara_id,
+                value: negara.jumlah_produk + ' Komoditas'
+            }));
 
             marketData.forEach(item => {
                 L.marker(item.coords, { icon: createRadarIcon() })
                   .addTo(map)
-                  .bindPopup(`<b>${item.name}</b>Nilai Ekspor: ${item.value}`);
+                  .bindPopup(`<b>${item.name}</b>Jumlah Komoditas: ${item.value}`);
             });
         }
 

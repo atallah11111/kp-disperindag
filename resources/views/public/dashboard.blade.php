@@ -1499,12 +1499,13 @@
                 maxZoom: 19
             }).addTo(map);
 
-            const createRadarIcon = () => {
+            const createFlagIcon = (countryCode) => {
                 return L.divIcon({
-                    className: 'custom-radar-icon',
-                    html: '<div class="map-radar-marker"><div class="map-radar-dot"></div></div>',
-                    iconSize: [20, 20],
-                    iconAnchor: [10, 10]
+                    html: `<span class="fi fi-${countryCode}" style="font-size:28px; display:inline-block; border-radius:3px; box-shadow:0 4px 10px rgba(0,0,0,0.25); border:1.5px solid #ffffff;"></span>`,
+                    iconSize: [28, 21],
+                    iconAnchor: [14, 10],
+                    popupAnchor: [0, -14],
+                    className: ''
                 });
             };
 
@@ -1512,11 +1513,12 @@
             const marketData = topNegaraExportData.map(negara => ({
                 coords: [negara.lat, negara.lng],
                 name: negara.nama_negara_id,
-                value: negara.jumlah_produk + ' Komoditas'
+                value: negara.jumlah_produk + ' Komoditas',
+                countryCode: negara.kode_alpha2.toLowerCase()
             }));
 
             marketData.forEach(item => {
-                L.marker(item.coords, { icon: createRadarIcon() })
+                L.marker(item.coords, { icon: createFlagIcon(item.countryCode) })
                   .addTo(map)
                   .bindPopup(`<b>${item.name}</b>Jumlah Komoditas: ${item.value}`);
             });

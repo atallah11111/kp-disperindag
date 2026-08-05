@@ -28,6 +28,11 @@ Route::get('/atase', function () {
     return view('public.atase');
 })->name('public.atase');
 
+// Tentang Kami
+Route::get('/tentang-kami', function () {
+    return view('public.about');
+})->name('public.about');
+
 /*
 |--------------------------------------------------------------------------
 | Admin Auth Routes (Guest)

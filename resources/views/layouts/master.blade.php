@@ -161,7 +161,7 @@ footer {
                     </div>
                 </div> --}}
                 
-                <a href="#">Tentang Kami</a>
+                <a href="{{ route('public.about') }}" class="{{ Request::is('tentang-kami') ? 'active' : '' }}">Tentang Kami</a>
 
                 <!-- 🔴 TOMBOL DARK/LIGHT MODE DI PALING KANAN
                 <button id="themeToggle" class="theme-btn" title="Ubah Tema">

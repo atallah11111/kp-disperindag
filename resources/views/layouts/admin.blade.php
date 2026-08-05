@@ -77,9 +77,9 @@
             <li class="{{ request()->is('admin/agenda*') ? 'active' : '' }}">
                 <a href="{{ route('admin.agenda') }}"><i class="fas fa-calendar-alt"></i> Agenda Kegiatan</a>
             </li>
-            <li class="{{ request()->is('admin/negara*') ? 'active' : '' }}">
+            <!-- <li class="{{ request()->is('admin/negara*') ? 'active' : '' }}">
                 <a href="{{ route('admin.negara.index') }}"><i class="fas fa-globe-asia"></i> Kelola Negara</a>
-            </li>
+            </li> -->
             <li class="{{ request()->is('admin/product*') ? 'active' : '' }}">
                 <a href="{{ route('admin.product.index') }}"><i class="fas fa-box-open"></i> Kelola Produk</a>
             </li>

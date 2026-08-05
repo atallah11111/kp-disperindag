@@ -135,8 +135,9 @@
         max-width: 760px;
         margin: 0 auto;      /* Rata Tengah */
         position: relative;
+        margin-top: 20px;
         z-index: 2;
-        padding: 0 20px;
+        padding: 0 5px;
     }
 
     /* Badge "Diplomasi Dagang" (Border Gold, Tanpa Ikon) */
@@ -160,7 +161,7 @@
         font-weight: 800;
         line-height: 1.2;
         letter-spacing: -1px;
-        margin: 0 0 18px 0;
+        margin: 0 0 10px 0;
     }
 
     @media (max-width: 768px) {
@@ -456,7 +457,7 @@
         <div class="container">
             <div class="hero-main">
                 <!-- Badge "Diplomasi Dagang" Tanpa Ikon -->
-                <div class="badge-new hero-animate delay-1">
+                <div class=" hero-animate delay-1">
                     Diplomasi Dagang
                 </div>
                 

@@ -70,19 +70,19 @@
     }
 
     .hero-top-text {
-        font-size: 13px;
-        font-weight: 600;
-        color: #e0f2fe;
+        font-size: 15px;
+        font-weight: 400;
+        color: #ffffff;
         letter-spacing: 2px;
         text-transform: uppercase;
         margin-bottom: 16px;
         display: inline-block;
-        padding: 6px 18px;
-        background: rgba(255, 255, 255, 0.06);
-        border-radius: 50px;
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
+        /* padding: 6px 18px; */
+        /* background: rgba(255, 255, 255, 0.06);
+        border-radius: 50px; */
+        /* border: 1px solid rgba(255, 255, 255, 0.15); */
+        /* backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px); */
     }
 
     .hero-title {
@@ -966,11 +966,39 @@
 @section('content')
 <!-- ===== HERO SECTION ===== -->
 <section class="hero-section">
-    <div class="hero-video-wrap">
-        <video autoplay muted loop playsinline poster="{{ asset('images/poster-kapal.jpg') }}">
-            <source src="{{ asset('images/vidio.mp4') }}" type="video/mp4">
-        </video>
-    </div>
+   <div class="hero-video-wrap">
+    <!-- Gambar utama sebagai pengganti elemen video -->
+    <img id="heroWebpPlayer" 
+         src="{{ asset('images/vidio_000/vidio_000.webp') }}" 
+         alt="Hero Video WebP" 
+         style="width: 100%; height: 100%; object-fit: cover;">
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const totalFrames = 246; // dari 000 hingga 245
+        let currentFrame = 0;
+        const fps = 24; // Kecepatan pemutaran standar video
+        const baseUrl = "{{ asset('images/vidio_000/vidio_') }}";
+        const imgElement = document.getElementById('heroWebpPlayer');
+
+        // Preload gambar ke memori browser agar animasi berjalan mulus tanpa patah-patah
+        const preloadedImages = [];
+        for (let i = 0; i < totalFrames; i++) {
+            const frameNum = String(i).padStart(3, '0');
+            const img = new Image();
+            img.src = `${baseUrl}${frameNum}.webp`;
+            preloadedImages.push(img);
+        }
+
+        // Loop pemutaran otomatis (Autoplay & Loop)
+        setInterval(() => {
+            currentFrame = (currentFrame + 1) % totalFrames;
+            const frameNum = String(currentFrame).padStart(3, '0');
+            imgElement.src = `${baseUrl}${frameNum}.webp`;
+        }, 1000 / fps);
+    });
+</script>
 
     <div class="hero-overlay-dark"></div>
 

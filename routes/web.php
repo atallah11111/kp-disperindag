@@ -15,9 +15,9 @@ use Illuminate\Support\Facades\Route;
 */
 
 // Beranda & Dashboard Publik
-Route::get('/', [HomeController::class, 'index']);
-
+Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/dashboard', [HomeController::class, 'index'])->name('public.dashboard');
+
 
 // Komoditas Ekspor
 Route::get('/komoditas', [KomoditasController::class, 'index'])->name('komoditas.index');
@@ -42,27 +42,21 @@ Route::post('/admin-login', [AdminAuthController::class, 'login'])->name('admin.
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
-
-    // 🟢 Redirect otomatis dari '/admin' ke '/admin/dashboard' untuk mencegah error 404
     Route::get('/', function () {
         return redirect()->route('admin.dashboard');
     });
-
     // Dashboard Admin
     Route::get('/dashboard', function () {
         return view('admin.dashboard');
     })->name('dashboard');
-
     // Kelola Agenda
     Route::get('/agenda', [AgendaController::class, 'index'])->name('agenda');
     Route::post('/agenda/sync', [AgendaController::class, 'syncFromSheets'])->name('agenda.sync');
+    Route::post('/agenda/scrape', [AgendaController::class, 'scrape'])->name('agenda.scrape');
     Route::delete('/agenda/{id}', [AgendaController::class, 'destroy'])->name('agenda.destroy');
-
     // Kelola Negara & Product
     Route::resource('negara', NegaraController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::resource('product', ProductController::class)->only(['index', 'store']);
-
     // Logout
     Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout');
-
 });

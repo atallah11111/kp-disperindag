@@ -183,17 +183,23 @@
             <span style="font-size: 13px; color: #64748b;">Data tersimpan di database lokal</span>
         </div>
         
-        <div style="display: flex; gap: 10px;">
-            <!-- Tombol Sync ke Controller -->
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <!-- Tombol Buka Modal Upload Link -->
+            <button type="button" class="btn-primary" style="background-color: #0284c7; color: #fff;" data-bs-toggle="modal" data-bs-target="#uploadLinkModal">
+                <i class="fas fa-link"></i> Import via Link
+            </button>
+
+            <!-- Tombol Sync Default ke Controller -->
             <form action="{{ route('admin.agenda.sync') }}" method="POST">
                 @csrf
                 <button type="submit" class="btn-primary" style="background-color: #22c55e; color: #fff;">
-                    <i class="fas fa-sync-alt"></i> Update dari Spreadsheet
+                    <i class="fas fa-sync-alt"></i>
                 </button>
             </form>
-            <a href="https://docs.google.com/spreadsheets/d/1vDbO8f0p6w0yqyeWMj_pcIrblczV3zUsZH8YIJEb5Qc/edit" target="_blank" class="btn-primary">
+
+            <!-- <a href="https://docs.google.com/spreadsheets/d/1vDbO8f0p6w0yqyeWMj_pcIrblczV3zUsZH8YIJEb5Qc/edit" target="_blank" class="btn-primary">
                 <i class="fas fa-external-link-alt"></i> Buka Google Sheets
-            </a>
+            </a> -->
         </div>
     </div>
 
@@ -209,7 +215,6 @@
                 </tr>
             </thead>
             <tbody>
-                <!-- 🔴 Menggunakan foreach biasa tanpa empty agar DataTables tidak bingung -->
                 @foreach($agendas as $index => $agenda)
                 <tr>
                     <td style="font-weight: 500; color: #64748b;">{{ $index + 1 }}</td>
@@ -242,7 +247,6 @@
                             {{ $bidang != '' ? $bidang : 'Tidak Diketahui' }}
                         </span>
                     </td>
-                    <!-- Menampilkan Tombol Delete -->
                     <td style="text-align: center;">
                         <form action="{{ route('admin.agenda.destroy', $agenda->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus agenda ini?');">
                             @csrf
@@ -258,11 +262,48 @@
         </table>
     </div>
 </div>
+
+<!-- MODAL IMPORT VIA LINK SPREADSHEET -->
+<div class="modal fade" id="uploadLinkModal" tabindex="-1" aria-labelledby="uploadLinkModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 12px; border: none; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);">
+            <div class="modal-header" style="border-bottom: 1px solid #e2e8f0; padding: 16px 24px;">
+                <h5 class="modal-title" id="uploadLinkModalLabel" style="font-weight: 600; color: #0f172a; font-size: 16px;">
+                    <i class="fas fa-file-import text-primary me-2"></i> Import Agenda via Link
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="{{ route('admin.agenda.sync') }}" method="POST">
+                @csrf
+                <div class="modal-body" style="padding: 20px 24px;">
+                    <div class="mb-3">
+                        <label for="spreadsheet_url" class="form-label" style="font-weight: 500; font-size: 14px; color: #334155;">
+                            Link Google Spreadsheet / CSV
+                        </label>
+                        <input type="url" name="spreadsheet_url" id="spreadsheet_url" class="form-control" 
+                               placeholder="https://docs.google.com/spreadsheets/d/..." 
+                               style="border-radius: 8px; border: 1px solid #cbd5e1; padding: 10px 12px; font-size: 14px;" required>
+                        <div class="form-text" style="font-size: 12px; color: #64748b; margin-top: 6px;">
+                            Pastikan tautan Google Sheets Anda sudah diatur agar dapat diakses publik (<strong>Anyone with the link can view</strong>).
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer" style="border-top: 1px solid #e2e8f0; padding: 12px 24px; background-color: #f8fafc; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px;">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius: 8px; font-size: 14px; font-weight: 500;">Batal</button>
+                    <button type="submit" class="btn btn-primary" style="background-color: #0284c7; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; color: #fff;">
+                        <i class="fas fa-sync-alt me-1"></i> Proses Import
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 @endsection
 
 @push('scripts')
-<!-- CDN jQuery & JS DataTables -->
+<!-- CDN jQuery, Bootstrap JS, & DataTables JS -->
 <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
 
@@ -270,9 +311,7 @@
     $(document).ready(function() {
         $('#agendaTable').DataTable({
             "language": {
-                // 🔴 Pesan khusus saat data kosong (dikelola langsung oleh DataTables)
-                "emptyTable": "Data agenda belum tersedia di database. Silakan klik tombol 'Update dari Spreadsheet' di atas.",
-                
+                "emptyTable": "Data agenda belum tersedia di database. Silakan klik tombol 'Import via Link' atau 'Update dari Spreadsheet' di atas.",
                 "search": "Cari Agenda:",
                 "lengthMenu": "Tampilkan _MENU_ data",
                 "zeroRecords": "Data agenda tidak ditemukan",

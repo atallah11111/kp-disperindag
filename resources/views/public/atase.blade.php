@@ -135,12 +135,12 @@
         max-width: 760px;
         margin: 0 auto;      /* Rata Tengah */
         position: relative;
-        margin-top: 20px;
+        margin-top: 10px;    /* Sedikit diatur agar lebih presisi */
         z-index: 2;
         padding: 0 5px;
     }
 
-    /* Badge "Diplomasi Dagang" (Border Gold, Tanpa Ikon) */
+    /* Badge "Diplomasi Dagang" (Border Gold, Tanpa Ikon) - JARAK DIRAPATKAN */
     .badge-new {
         display: inline-block;
         font-size: 11.5px;
@@ -150,18 +150,19 @@
         border: 1px solid rgba(251, 191, 36, 0.4);
         padding: 6px 20px;
         border-radius: 50px;
-        margin-bottom: 20px;
+        margin-bottom: 10px; /* Dikecilkan dari 20px menjadi 10px agar lebih dekat dengan H1 */
         letter-spacing: 1px;
         text-transform: uppercase;
         box-shadow: 0 4px 15px rgba(251, 191, 36, 0.1);
     }
 
+    /* JUDUL UTAMA H1 - JARAK DIRAPATKAN */
     .hero-main h1 {
         font-size: 3rem;
         font-weight: 800;
-        line-height: 1.2;
+        line-height: 1.15;
         letter-spacing: -1px;
-        margin: 0 0 10px 0;
+        margin: 0 0 6px 0; /* Dikecilkan dari 10px/15px menjadi 6px */
     }
 
     @media (max-width: 768px) {
@@ -169,10 +170,12 @@
         .hero-section { padding: 80px 20px 110px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; }
     }
 
+    /* DESKRIPSI PARAGRAF - JARAK DIRAPATKAN DENGAN H1 */
     .hero-main p {
-        font-size: 1.08rem;
+        font-size: 1.05rem;
         color: #cbd5e1;
-        line-height: 1.6;
+        line-height: 1.5;
+        margin-top: 0;       /* Pastikan margin-top 0 */
         margin-bottom: 30px;
         font-weight: 400;
         max-width: 640px;
@@ -457,16 +460,16 @@
         <div class="container">
             <div class="hero-main">
                 <!-- Badge "Diplomasi Dagang" Tanpa Ikon -->
-                <div class=" hero-animate delay-1">
+                <div class="badge-new hero-animate delay-1">
                     Diplomasi Dagang
                 </div>
                 
                 <!-- Judul Rata Tengah & Animasi Teks Shimmering -->
-                <div class="hero-animate delay-2" style="margin-bottom: 14px;">
+                <div class="hero-animate delay-2">
                     <h1 class="text-gradient-hero">ATASE PERDAGANGAN & ITPC</h1>
                 </div>
                 
-                <!-- Deskripsi Rata Tengah -->
+                <!-- Deskripsi Rata Tengah (Rapat dengan H1) -->
                 <p class="hero-animate delay-3">
                     Jaringan perwakilan perdagangan Jawa Timur di berbagai negara — siap membantu eksportir menembus pasar global.
                 </p>

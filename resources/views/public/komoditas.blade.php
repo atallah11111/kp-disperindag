@@ -9,7 +9,9 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css"/>
 
 <style>
-    /* 🔴 DESAIN ELEGAN & PROFESIONAL */
+    /* =========================================================
+       🔴 DESAIN ELEGAN & PROFESIONAL
+       ========================================================= */
     body {
         font-family: 'Plus Jakarta Sans', sans-serif;
         background-color: #f8fafc;
@@ -43,6 +45,7 @@
     .delay-1 { animation-delay: 0.1s; }
     .delay-2 { animation-delay: 0.25s; }
     .delay-3 { animation-delay: 0.4s; }
+    .delay-4 { animation-delay: 0.55s; }
     .delay-tag-1 { animation-delay: 0.7s; }
     .delay-tag-2 { animation-delay: 0.85s; }
     .delay-tag-3 { animation-delay: 1.0s; }
@@ -98,7 +101,7 @@
             radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.18) 0%, transparent 40%),
             radial-gradient(circle at 20% 80%, rgba(251, 191, 36, 0.12) 0%, transparent 40%),
             linear-gradient(135deg, #090e1a 0%, #0f172a 50%, #1e293b 100%);
-        padding: 95px 0 135px;
+        padding: 95px 0 120px;
         overflow: hidden;
         border-bottom-left-radius: 42px;
         border-bottom-right-radius: 42px;
@@ -134,9 +137,10 @@
         position: relative;
         z-index: 2;
         padding: 0 20px;
-        margin-top: 20px;
+        margin-top: 10px;
     }
 
+    /* BADGE SUB-TITLE (JARAK DIRAPATKAN) */
     .badge-new {
         display: inline-block;
         font-size: 11.5px;
@@ -146,19 +150,19 @@
         border: 1px solid rgba(251, 191, 36, 0.4);
         padding: 6px 20px;
         border-radius: 50px;
-        margin-bottom: 20px;
+        margin-bottom: 10px; /* Dikecilkan dari 20px agar dekat dengan H1 */
         letter-spacing: 1px;
         text-transform: uppercase;
         box-shadow: 0 4px 15px rgba(251, 191, 36, 0.1);
     }
 
+    /* JUDUL UTAMA H1 (JARAK DIRAPATKAN SANGAT PRESISI) */
     .hero-main h1 {
         font-size: 3rem;
         font-weight: 800;
-        line-height: 1.2;
+        line-height: 1.15;
         letter-spacing: -1px;
-        
-        margin: 0 0 15px 0;
+        margin: 0 0 6px 0; /* Dikecilkan dari 15px menjadi 6px */
     }
 
     @media (max-width: 768px) {
@@ -166,14 +170,61 @@
         .hero-section { padding: 80px 20px 110px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; }
     }
 
+    /* PARAGRAF DESKRIPSI (JARAK DIRAPATKAN DENGAN H1) */
     .hero-main p {
-        font-size: 1.08rem;
+        font-size: 1.05rem;
         color: #cbd5e1;
-        line-height: 1.6;
-     
-        margin-bottom: 30px;
+        line-height: 1.5;
+        margin-top: 0; /* Pastikan margin-top 0 */
+        margin-bottom: 24px; /* Jarak ke Form Pencarian */
         font-weight: 400;
         max-width: 640px;
+    }
+
+    /* SEARCH BOX DI HERO */
+    .search-box {
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        border-radius: 18px;
+        background: white;
+        height: 56px;
+        width: 100%;
+        max-width: 580px;
+        margin-bottom: 24px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, .25);
+    }
+
+    .search-box i {
+        margin-left: 20px;
+        color: #64748B;
+        font-size: 18px;
+    }
+
+    .search-box input {
+        flex: 1;
+        border: none;
+        outline: none;
+        padding: 0 16px;
+        font-size: 15px;
+        color: #0f172a;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .search-btn {
+        height: 100%;
+        border: none;
+        cursor: pointer;
+        background: #FDBA21;
+        color: #0f172a;
+        font-weight: 700;
+        padding: 0 28px;
+        transition: .3s;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .search-btn:hover {
+        background: #f59e0b;
     }
 
     .tags-container {
@@ -207,7 +258,7 @@
 
     .stats-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
         gap: 24px;
         margin-bottom: 40px;
     }
@@ -281,6 +332,64 @@
     .trend-orange { background: rgba(245, 158, 11, 0.1); color: #ea580c; }
     .trend-green { background: rgba(34, 197, 94, 0.1); color: #16a34a; }
 
+    /* === FILTER BAR & SORTING === */
+    .top-filter {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 28px;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .category-list {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .category-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 20px;
+        background: #ffffff;
+        border-radius: 999px;
+        border: 1px solid #e2e8f0;
+        font-weight: 600;
+        font-size: 13.5px;
+        color: #64748b;
+        cursor: pointer;
+        transition: all .3s ease;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .category-btn:hover, .category-btn.active {
+        background: #0284c7;
+        color: #ffffff;
+        border-color: #0284c7;
+        box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+
+    .sort-select {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 10px 16px;
+        outline: none;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 13.5px;
+        color: #64748b;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        transition: border-color .3s ease;
+    }
+
+    .sort-select:focus {
+        border-color: #0284c7;
+    }
+
     /* === SECTION CARDS GENERAL === */
     .section-block-card {
         background: #ffffff;
@@ -291,11 +400,6 @@
         transition: transform 0.4s ease, box-shadow 0.4s ease;
         position: relative;
         overflow: hidden;
-    }
-    
-    .section-block-card:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 15px 35px -5px rgba(15, 23, 42, 0.08);
     }
 
     .section-header {
@@ -322,7 +426,7 @@
         letter-spacing: -0.3px;
     }
 
-    /* === COMMODITY GRID (CARD PRESISI) === */
+    /* === COMMODITY GRID === */
     .commodity-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
@@ -380,6 +484,31 @@
         box-shadow: 0 2px 8px rgba(2, 132, 199, 0.3);
         text-transform: uppercase;
         z-index: 2;
+    }
+
+    .favorite {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 36px;
+        height: 36px;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(4px);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 6;
+        cursor: pointer;
+        transition: all .3s ease;
+        color: #64748b;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .favorite:hover, .favorite.active {
+        background: #ef4444;
+        color: #ffffff;
+        transform: scale(1.1);
     }
 
     .commodity-info {
@@ -460,24 +589,31 @@
 @endpush
 
 @section('content')
-    <!-- ===== HERO SECTION ===== -->
+    <!-- ===== HERO SECTION (NAVY DARK TECH & CENTER ALIGNED) ===== -->
     <section class="hero-section">
         <div class="container">
             <div class="hero-main">
                 <!-- Badge "Komoditas Ekspor" -->
-                <div class=" hero-animate delay-1">
+                <div class="badge-new hero-animate delay-1">
                     Produk Ekspor Jatim
                 </div>
                 
                 <!-- Judul Rata Tengah & Animasi Teks Shimmering -->
-                <div class="hero-animate delay-2" style="margin-bottom: 14px;">
+                <div class="hero-animate delay-2">
                     <h1 class="text-gradient-hero">KOMODITAS UNGGULAN</h1>
                 </div>
                 
-                <!-- Deskripsi Rata Tengah -->
+                <!-- Deskripsi Rata Tengah (Rapat dengan H1) -->
                 <p class="hero-animate delay-3">
                     Jelajahi berbagai produk unggulan ekspor dari Provinsi Jawa Timur yang telah menembus pasar global dengan kualitas premium.
                 </p>
+
+                <!-- Search Form -->
+                <form action="{{ route('komoditas.index') }}" method="GET" class="search-box hero-animate delay-4">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" name="search" value="{{ request('search') }}" placeholder="Cari komoditas, produk, atau negara tujuan...">
+                    <button type="submit" class="search-btn">Cari</button>
+                </form>
                 
                 <!-- Tags Rata Tengah -->
                 <div class="tags-container">
@@ -504,7 +640,7 @@
                 </div>
                 <div class="stat-info">
                     <div class="title">Total Komoditas</div>
-                    <div class="value">45+</div>
+                    <div class="value">87</div>
                     <div class="trend trend-purple">
                         <span style="font-size: 10px; margin-top: -1px;">▲</span>
                         Produk Unggulan
@@ -522,7 +658,7 @@
                 </div>
                 <div class="stat-info">
                     <div class="title">Negara Tujuan</div>
-                    <div class="value">120+</div>
+                    <div class="value">45</div>
                     <div class="trend trend-orange">
                         <span style="font-size: 10px; margin-top: -1px;">▲</span>
                         Jangkauan Global
@@ -533,22 +669,26 @@
             <div class="stat-card" style="transition-delay: 0.2s;">
                 <div class="icon-shape bg-green">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="12" y1="1" x2="12" y2="23"/>
-                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+                        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+                        <path d="M4 22h16"/>
+                        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+                        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+                        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
                     </svg>
                 </div>
                 <div class="stat-info">
-                    <div class="title">Nilai Ekspor / Thn</div>
-                    <div class="value">$2.4B</div>
+                    <div class="title">Komoditas Terlaris</div>
+                    <div class="value" style="font-size: 1.4rem; margin-top: 4px;">Kopi Arabika</div>
                     <div class="trend trend-green">
                         <span style="font-size: 10px; margin-top: -1px;">▲</span>
-                        Meningkat Pesat
+                        Nilai Ekspor Tertinggi
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- LIST KOMODITAS -->
+        <!-- LIST KOMODITAS WITH FILTER & SORT -->
         <div class="scroll-animate" style="margin-bottom:48px;">
             <div class="section-block-card">
                 <div class="section-header">
@@ -563,13 +703,43 @@
                     <span style="font-size:13px;color:#64748b;font-weight:600;">Jawa Timur</span>
                 </div>
 
+                <!-- FILTER BAR & SORTING -->
+                <div class="top-filter">
+                    <div class="category-list">
+                        <button class="category-btn active" data-category="all">
+                            <i class="fas fa-th-large"></i> Semua
+                        </button>
+                        <button class="category-btn" data-category="Pertanian">
+                            <i class="fas fa-seedling"></i> Pertanian
+                        </button>
+                        <button class="category-btn" data-category="Kelautan">
+                            <i class="fas fa-fish"></i> Kelautan
+                        </button>
+                        <button class="category-btn" data-category="Kerajinan">
+                            <i class="fas fa-chair"></i> Kerajinan
+                        </button>
+                        <button class="category-btn" data-category="Pangan">
+                            <i class="fas fa-utensils"></i> Pangan
+                        </button>
+                    </div>
+
+                    <select class="sort-select" id="sortSelect">
+                        <option value="default">Urutkan</option>
+                        <option value="az">A - Z</option>
+                        <option value="za">Z - A</option>
+                    </select>
+                </div>
+
                 <!-- GRID KOMODITAS -->
-                <div class="commodity-grid">
+                <div class="commodity-grid" id="commodityGrid">
                     
                     <!-- CARD 1 -->
-                    <div class="commodity-card">
+                    <div class="commodity-card" data-category="Pertanian" data-title="Kopi Arabika Ijen">
                         <div class="commodity-img-box">
                             <span class="badge-category">Pertanian</span>
+                            <div class="favorite">
+                                <i class="far fa-heart"></i>
+                            </div>
                             <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Kopi Arabika Ijen">
                         </div>
                         <div class="commodity-info">
@@ -588,9 +758,12 @@
                     </div>
 
                     <!-- CARD 2 -->
-                    <div class="commodity-card">
+                    <div class="commodity-card" data-category="Kelautan" data-title="Udang Vaname Frozen">
                         <div class="commodity-img-box">
                             <span class="badge-category">Kelautan</span>
+                            <div class="favorite">
+                                <i class="far fa-heart"></i>
+                            </div>
                             <img src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Udang Vaname Beku">
                         </div>
                         <div class="commodity-info">
@@ -609,9 +782,12 @@
                     </div>
 
                     <!-- CARD 3 -->
-                    <div class="commodity-card">
+                    <div class="commodity-card" data-category="Kerajinan" data-title="Furnitur Kayu Jati">
                         <div class="commodity-img-box">
                             <span class="badge-category">Kerajinan</span>
+                            <div class="favorite">
+                                <i class="far fa-heart"></i>
+                            </div>
                             <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Kerajinan Kayu Jati">
                         </div>
                         <div class="commodity-info">
@@ -630,9 +806,12 @@
                     </div>
 
                     <!-- CARD 4 -->
-                    <div class="commodity-card">
+                    <div class="commodity-card" data-category="Pangan" data-title="Sarang Burung Walet">
                         <div class="commodity-img-box">
                             <span class="badge-category">Pangan</span>
+                            <div class="favorite">
+                                <i class="far fa-heart"></i>
+                            </div>
                             <img src="https://images.unsplash.com/photo-1582284540020-8acbe03f4924?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sarang Burung Walet">
                         </div>
                         <div class="commodity-info">
@@ -658,9 +837,12 @@
 @endsection
 
 @push('scripts')
-    <!-- SCRIPT INTERSECTION OBSERVER UNTUK ANIMASI SCROLL -->
+    <!-- SCRIPT INTERSECTION OBSERVER & FILTER INTERAKTIF -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            // ==========================================
+            // 1. ANIMASI ON SCROLL
+            // ==========================================
             const observerOptions = {
                 root: null,
                 rootMargin: '0px',
@@ -678,6 +860,67 @@
 
             const animatedElements = document.querySelectorAll('.scroll-animate');
             animatedElements.forEach(el => observer.observe(el));
+
+            // ==========================================
+            // 2. TOGGLE FAVORITE
+            // ==========================================
+            const favoriteBtns = document.querySelectorAll('.favorite');
+            favoriteBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    this.classList.toggle('active');
+                    const icon = this.querySelector('i');
+                    if (this.classList.contains('active')) {
+                        icon.classList.remove('far');
+                        icon.classList.add('fas');
+                    } else {
+                        icon.classList.remove('fas');
+                        icon.classList.add('far');
+                    }
+                });
+            });
+
+            // ==========================================
+            // 3. FILTER KATEGORI (Client Side)
+            // ==========================================
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            const cards = document.querySelectorAll('.commodity-card');
+
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const selectedCategory = this.getAttribute('data-category');
+
+                    cards.forEach(card => {
+                        const cardCategory = card.getAttribute('data-category');
+                        if (selectedCategory === 'all' || cardCategory === selectedCategory) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // ==========================================
+            // 4. SORTING A-Z / Z-A
+            // ==========================================
+            const sortSelect = document.getElementById('sortSelect');
+            const grid = document.getElementById('commodityGrid');
+
+            sortSelect.addEventListener('change', function () {
+                const val = this.value;
+                const cardsArray = Array.from(cards);
+
+                if (val === 'az') {
+                    cardsArray.sort((a, b) => a.getAttribute('data-title').localeCompare(b.getAttribute('data-title')));
+                } else if (val === 'za') {
+                    cardsArray.sort((a, b) => b.getAttribute('data-title').localeCompare(a.getAttribute('data-title')));
+                }
+
+                cardsArray.forEach(card => grid.appendChild(card));
+            });
         });
     </script>
 @endpush

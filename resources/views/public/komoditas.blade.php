@@ -140,7 +140,7 @@
         margin-top: 10px;
     }
 
-    /* BADGE SUB-TITLE (JARAK DIRAPATKAN) */
+    /* BADGE SUB-TITLE */
     .badge-new {
         display: inline-block;
         font-size: 11.5px;
@@ -150,19 +150,19 @@
         border: 1px solid rgba(251, 191, 36, 0.4);
         padding: 6px 20px;
         border-radius: 50px;
-        margin-bottom: 10px; /* Dikecilkan dari 20px agar dekat dengan H1 */
+        margin-bottom: 10px;
         letter-spacing: 1px;
         text-transform: uppercase;
         box-shadow: 0 4px 15px rgba(251, 191, 36, 0.1);
     }
 
-    /* JUDUL UTAMA H1 (JARAK DIRAPATKAN SANGAT PRESISI) */
+    /* JUDUL UTAMA H1 */
     .hero-main h1 {
         font-size: 3rem;
         font-weight: 800;
         line-height: 1.15;
         letter-spacing: -1px;
-        margin: 0 0 6px 0; /* Dikecilkan dari 15px menjadi 6px */
+        margin: 0 0 6px 0;
     }
 
     @media (max-width: 768px) {
@@ -170,13 +170,13 @@
         .hero-section { padding: 80px 20px 110px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; }
     }
 
-    /* PARAGRAF DESKRIPSI (JARAK DIRAPATKAN DENGAN H1) */
+    /* PARAGRAF DESKRIPSI */
     .hero-main p {
         font-size: 1.05rem;
         color: #cbd5e1;
         line-height: 1.5;
-        margin-top: 0; /* Pastikan margin-top 0 */
-        margin-bottom: 24px; /* Jarak ke Form Pencarian */
+        margin-top: 0;
+        margin-bottom: 24px;
         font-weight: 400;
         max-width: 640px;
     }
@@ -248,7 +248,7 @@
         transform: translateY(-2px);
     }
 
-    /* === STATS GRID (OVERLAP MEWAH DI ATAS HERO) === */
+    /* === STATS GRID === */
     .wrapper {
         margin-top: -70px;
         position: relative;
@@ -261,6 +261,7 @@
         grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
         gap: 24px;
         margin-bottom: 40px;
+        transition: opacity 0.3s ease, margin 0.3s ease;
     }
 
     .stat-card {
@@ -589,33 +590,29 @@
 @endpush
 
 @section('content')
-    <!-- ===== HERO SECTION (NAVY DARK TECH & CENTER ALIGNED) ===== -->
+    <!-- ===== HERO SECTION ===== -->
     <section class="hero-section">
         <div class="container">
             <div class="hero-main">
-                <!-- Badge "Komoditas Ekspor" -->
                 <div class="badge-new hero-animate delay-1">
                     Produk Ekspor Jatim
                 </div>
                 
-                <!-- Judul Rata Tengah & Animasi Teks Shimmering -->
                 <div class="hero-animate delay-2">
                     <h1 class="text-gradient-hero">KOMODITAS UNGGULAN</h1>
                 </div>
                 
-                <!-- Deskripsi Rata Tengah (Rapat dengan H1) -->
                 <p class="hero-animate delay-3">
                     Jelajahi berbagai produk unggulan ekspor dari Provinsi Jawa Timur yang telah menembus pasar global dengan kualitas premium.
                 </p>
 
                 <!-- Search Form -->
-                <form action="{{ route('komoditas.index') }}" method="GET" class="search-box hero-animate delay-4">
+                <form action="{{ route('komoditas.index') }}" method="GET" id="searchForm" class="search-box hero-animate delay-4">
                     <i class="fas fa-search"></i>
-                    <input type="text" id="searchInput" name="search" value="{{ request('search') }}" placeholder="Cari komoditas, produk, atau negara tujuan...">
+                    <input type="text" id="searchInput" name="search" autocomplete="off" value="{{ request('search') }}" placeholder="Cari komoditas, produk, atau negara tujuan...">
                     <button type="submit" class="search-btn">Cari</button>
                 </form>
                 
-                <!-- Tags Rata Tengah -->
                 <div class="tags-container">
                     <div class="tag-item tag-animate delay-tag-1">Pertanian & Perkebunan</div>
                     <div class="tag-item tag-animate delay-tag-2">Kelautan & Perikanan</div>
@@ -629,7 +626,7 @@
     <div class="container wrapper">
 
         <!-- STATS GRID -->
-        <div class="stats-grid scroll-animate">
+        <div class="stats-grid scroll-animate" id="statsGrid">
             <div class="stat-card">
                 <div class="icon-shape bg-purple">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -880,29 +877,115 @@
             });
 
             // ==========================================
-            // 3. FILTER KATEGORI (Client Side)
+            // 3. FITUR PENCARIAN & FILTER KATEGORI (Real-time)
             // ==========================================
+            const searchInput = document.getElementById('searchInput');
+            const searchForm = document.getElementById('searchForm');
+            const statsGrid = document.getElementById('statsGrid');
             const categoryBtns = document.querySelectorAll('.category-btn');
             const cards = document.querySelectorAll('.commodity-card');
+            
+            let currentCategory = 'all';
 
+            // Mencegah form melakukan submit ulang halaman
+            searchForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                applyFilters();
+            });
+
+            // Deteksi pengetikan (live search)
+            searchInput.addEventListener('input', function () {
+                const query = this.value.toLowerCase().trim();
+
+                // 1. Sembunyikan/Tampilkan stats-grid berdasarkan input
+                if (query.length > 0) {
+                    statsGrid.style.display = 'none';
+                    statsGrid.style.marginTop = '0px'; 
+                } else {
+                    statsGrid.style.display = 'grid'; 
+                }
+
+                // 2. Cek kecocokan teks pencarian (query) dengan nama kategori jika minimal 3 huruf
+                let matchedCategory = 'all'; // Default ke 'all' (Semua)
+                
+                if (query.length >= 3) {
+                    categoryBtns.forEach(btn => {
+                        const catName = btn.getAttribute('data-category').toLowerCase();
+                        // Jika input user adalah bagian dari nama kategori (misal "kel" ada di "kelautan")
+                        if (catName !== 'all' && catName.includes(query)) {
+                            matchedCategory = btn.getAttribute('data-category');
+                        }
+                    });
+                }
+
+                // 3. Update styling tombol kategori (Nge-bold yang aktif)
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                const targetBtn = document.querySelector(`.category-btn[data-category="${matchedCategory}"]`);
+                if (targetBtn) {
+                    targetBtn.classList.add('active');
+                }
+                
+                // 4. Update state kategori yang aktif saat ini
+                currentCategory = matchedCategory;
+
+                // 5. Jalankan filter untuk menyembunyikan/menampilkan card
+                applyFilters();
+            });
+
+            // Filter Kategori saat tombol (button) diklik manual
             categoryBtns.forEach(btn => {
                 btn.addEventListener('click', function () {
                     categoryBtns.forEach(b => b.classList.remove('active'));
                     this.classList.add('active');
-
-                    const selectedCategory = this.getAttribute('data-category');
-
-                    cards.forEach(card => {
-                        const cardCategory = card.getAttribute('data-category');
-                        if (selectedCategory === 'all' || cardCategory === selectedCategory) {
-                            card.style.display = 'flex';
-                        } else {
-                            card.style.display = 'none';
-                        }
-                    });
+                    currentCategory = this.getAttribute('data-category');
+                    
+                    // Kosongkan kotak pencarian jika tombol diklik manual
+                    searchInput.value = '';
+                    statsGrid.style.display = 'grid';
+                    
+                    applyFilters();
                 });
             });
 
+            // Fungsi utama untuk memfilter card berdasarkan Kategori DAN Pencarian
+            function applyFilters() {
+                const query = searchInput.value.toLowerCase().trim();
+
+                cards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    // Mengambil teks dari seluruh isi card agar bisa mencari berdasarkan nama, negara tujuan, dll
+                    const textContent = card.innerText.toLowerCase(); 
+
+                    const matchesCategory = (currentCategory === 'all' || cardCategory === currentCategory);
+                    const matchesSearch = (query === '' || textContent.includes(query));
+
+                    // Tampilkan hanya jika cocok dengan kategori terpilih dan kata kunci pencarian
+                    if (matchesCategory && matchesSearch) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+
+            // Jalankan filter saat halaman pertama kali dimuat (jika ada input tersisa)
+            if (searchInput.value.trim().length >= 3) {
+                statsGrid.style.display = 'none';
+                
+                let matched = 'all';
+                categoryBtns.forEach(btn => {
+                    const cat = btn.getAttribute('data-category').toLowerCase();
+                    if (cat !== 'all' && cat.includes(searchInput.value.toLowerCase().trim())) {
+                        matched = btn.getAttribute('data-category');
+                    }
+                });
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                document.querySelector(`.category-btn[data-category="${matched}"]`).classList.add('active');
+                currentCategory = matched;
+
+                applyFilters();
+            }
+            
             // ==========================================
             // 4. SORTING A-Z / Z-A
             // ==========================================

@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\NegaraController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AgendaController;
+use App\Http\Controllers\AtaseController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\KomoditasController;
 use Illuminate\Support\Facades\Route;
@@ -18,15 +19,12 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/dashboard', [HomeController::class, 'index'])->name('public.dashboard');
 
-
 // Komoditas Ekspor
 Route::get('/komoditas', [KomoditasController::class, 'index'])->name('komoditas.index');
 Route::get('/komoditas/{id}', [KomoditasController::class, 'show'])->name('komoditas.detail');
 
 // Atase
-Route::get('/atase', function () {
-    return view('public.atase');
-})->name('public.atase');
+Route::get('/atase', [AtaseController::class, 'index'])->name('public.atase');
 
 // Tentang Kami
 Route::get('/tentang-kami', function () {

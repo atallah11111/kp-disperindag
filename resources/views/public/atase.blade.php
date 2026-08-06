@@ -499,7 +499,7 @@
                 </div>
                 <div class="stat-info">
                     <div class="title">Atase Perdagangan</div>
-                    <div class="value" id="statAtase">0</div>
+                    <div class="value" id="statAtase" data-target="{{ $stats['atase'] }}">0</div>
                     <div class="trend trend-purple">
                         <span style="font-size: 10px; margin-top: -1px;">▲</span>
                         Tersebar di berbagai negara
@@ -519,7 +519,7 @@
                 </div>
                 <div class="stat-info">
                     <div class="title">Kantor ITPC</div>
-                    <div class="value" id="statItpc">0</div>
+                    <div class="value" id="statItpc" data-target="{{ $stats['itpc'] }}">0</div>
                     <div class="trend trend-orange">
                         <span style="font-size: 10px; margin-top: -1px;">▲</span>
                         Mitra dagang strategis
@@ -537,7 +537,7 @@
                 </div>
                 <div class="stat-info">
                     <div class="title">Negara Tujuan</div>
-                    <div class="value" id="statNegara">0</div>
+                    <div class="value" id="statNegara" data-target="{{ $stats['negara'] }}">0</div>
                     <div class="trend trend-green">
                         <span style="font-size: 10px; margin-top: -1px;">▲</span>
                         Dari berbagai benua
@@ -577,7 +577,50 @@
                     </h2>
                     <span style="font-size:13px;color:#64748b;font-weight:600;">Atase Perdagangan & ITPC</span>
                 </div>
-                <div class="atase-grid" id="ataseList"></div>
+                <div class="atase-grid">
+                    @foreach ($offices as $o)
+                        <div>
+                            <div class="office-flag-wrap">
+                                <i class="fas {{ $o->jenis === 'atase' ? 'fa-building' : 'fa-chart-line' }}"
+                                   style="color: {{ $o->jenis === 'atase' ? '#7c3aed' : '#ea580c' }}; font-size: 20px; padding: 5px;"></i>
+                            </div>
+                            <div class="office-content">
+                                <div class="office-title-box">
+                                    <h4 class="office-title">{{ $o->nama }}</h4>
+                                </div>
+                                <p class="office-location">
+                                    @if ($o->jenis === 'atase')
+                                        {{ $o->kota }}, {{ $o->negara }}
+                                    @else
+                                        {{ $o->kota }}
+                                    @endif
+                                </p>
+                                <span class="office-badge {{ $o->jenis === 'atase' ? 'badge-atase' : 'badge-itpc' }}">
+                                    {{ $o->jenis === 'atase' ? 'Atase' : 'ITPC' }}
+                                </span>
+                                <div class="office-contact-list">
+                                    @if ($o->telepon)
+                                        <div class="contact-row">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                            </svg>
+                                            <span class="contact-text">{{ $o->telepon }}</span>
+                                        </div>
+                                    @endif
+                                    @if ($o->email)
+                                        <div class="contact-row">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                                <polyline points="22,6 12,13 2,6"/>
+                                            </svg>
+                                            <span class="contact-text">{{ $o->email }}</span>
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
             </div>
         </div>
 
@@ -608,5 +651,8 @@
         });
     </script>
     
+    <script>
+        window.ataseOffices = @json($offices);
+    </script>
     <script src="{{ asset('js/atase.js') }}"></script>
 @endpush

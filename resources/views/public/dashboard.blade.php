@@ -54,7 +54,7 @@
         z-index: -1; 
     }
 
-    /* === HERO SECTION CONTENT STYLES (REVISI ELEGAN) === */
+    /* === HERO SECTION CONTENT STYLES === */
     .hero-container {
         position: relative;
         z-index: 10;
@@ -77,12 +77,6 @@
         text-transform: uppercase;
         margin-bottom: 16px;
         display: inline-block;
-        /* padding: 6px 18px; */
-        /* background: rgba(255, 255, 255, 0.06);
-        border-radius: 50px; */
-        /* border: 1px solid rgba(255, 255, 255, 0.15); */
-        /* backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px); */
     }
 
     .hero-title {
@@ -110,7 +104,7 @@
         max-width: 580px;
     }
 
-    /* === TAGS ELEGAN (TANPA IKON) === */
+    /* === TAGS ELEGAN === */
     .modern-tags {
         display: flex;
         flex-wrap: wrap;
@@ -179,7 +173,7 @@
         color: #ffffff;
     }
 
-    /* === STATS GRID (GLASSMORPHISM & 3D ICONS) === */
+    /* === STATS GRID === */
     .stats-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -234,11 +228,11 @@
         opacity: 1;
     }
 
-    /* 🟢 KOTAK IKON DIPERKECIL LAGI */
+    /* 🟢 KOTAK IKON DIPERBESAR PROPORSIONAL */
     .stat-card .icon-shape {
-        width: 32px; 
-        height: 32px; 
-        border-radius: 8px; 
+        width: 48px; 
+        height: 48px; 
+        border-radius: 12px; 
         display: flex;
         align-items: center;
         justify-content: center;
@@ -367,11 +361,6 @@
         100% { background-position: 200% center; }
     }
 
-    @keyframes pulseGlow {
-        0%, 100% { opacity: 0.3; transform: scale(1); }
-        50% { opacity: 0.6; transform: scale(1.03); }
-    }
-
     .animated-chart-title {
         font-size: 1.35rem;
         font-weight: 800;
@@ -386,22 +375,10 @@
         gap: 8px;
     }
 
-    .live-indicator {
-        display: inline-block;
-        width: 8px;
-        height: 8px;
-        background-color: #10b981;
-        border-radius: 50%;
-        box-shadow: 0 0 0 rgba(16, 185, 129, 0.4);
-        animation: pulseGlow 2s infinite;
-        vertical-align: middle;
-        margin-left: 6px;
-    }
-
-    /* === ANIMATED MAP TITLE & STYLING === */
+    /* === ANIMATED MAP TITLE & STYLING (EFEK GLOW DIKURANGI HINGGA HALUS) === */
     @keyframes mapTitleGlow {
-        0%, 100% { text-shadow: 0 0 10px rgba(14, 165, 233, 0.2); }
-        50% { text-shadow: 0 0 20px rgba(14, 165, 233, 0.6); }
+        0%, 100% { text-shadow: 0 0 4px rgba(14, 165, 233, 0.15); }
+        50% { text-shadow: 0 0 10px rgba(14, 165, 233, 0.35); }
     }
 
     .map-header-title {
@@ -813,7 +790,7 @@
         line-height: 1.6;
     }
 
-    /* === DROPDOWN (SELECT) KUSTOM === */
+    /* === DROPDOWN KUSTOM === */
     .chart-controls {
         display: flex;
         gap: 12px;
@@ -1004,13 +981,11 @@
 
     <div class="container hero-container">
         <div class="modern-hero">
-            <!-- Dihilangkan emoticon & diperlebar spacing agar clean/elegan -->
             <span class="hero-top-text">Portal Ekspor Terpadu Jawa Timur</span>
             <h1 class="hero-title">JATIM <span class="text-gradient">MELESAT</span></h1>
             <p class="hero-subtitle">
                 Akselerasi produk lokal menembus pasar internasional. Kami menghadirkan ekosistem ekspor digital yang terintegrasi, aman, dan berdaya saing global.
             </p>
-            <!-- Dihilangkan seluruh icon/emoji pada tags -->
             <div class="tags modern-tags">
                 <span class="tag-item">Jangkauan Global</span>
                 <span class="tag-item">Solusi Digital</span>
@@ -1074,7 +1049,7 @@
         <!-- 🟢 KARTU 1: Data Ekspor -->
         <div class="stat-card">
             <div class="icon-shape bg-green-3d">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 3v6"></path><path d="M21 3h-6"></path><path d="M10 14L21 3"></path><path d="M14 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"></path>
                 </svg>
             </div>
@@ -1088,7 +1063,7 @@
         <!-- 🟢 KARTU 2: Migas -->
         <div class="stat-card">
             <div class="icon-shape bg-purple-3d">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 21h6"></path><path d="M3 21v-6"></path><path d="M14 10L3 21"></path><path d="M10 3h9a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-9"></path>
                 </svg>
             </div>
@@ -1102,7 +1077,7 @@
         <!-- 🟢 KARTU 3: Non Migas -->
         <div class="stat-card">
             <div class="icon-shape bg-blue-3d">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 3v18"></path><path d="M3 7h18"></path><path d="M4.5 7l2 10h11l2-10"></path>
                 </svg>
             </div>
@@ -1120,13 +1095,10 @@
             <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
                 <h2 style="margin: 0;">
                     <span class="animated-chart-title">
-                        📊 <span id="chartTitle">Data Ekspor </span>
-                        <span class="live-indicator" title="Live Data Active"></span>
+                        📊 <span id="chartTitle">Data Ekspor</span>
                     </span>
                 </h2>
                 <div class="chart-controls">
-                    <!-- Dropdown indikator telah dihapus -->
-                    
                     <div class="custom-select-wrapper">
                         <select id="yearFilter" class="year-filter">
                             @foreach ($years as $year)
@@ -1168,12 +1140,10 @@
                     data-raw-date="{{ $agenda->tanggal }}" 
                     data-desc="{{ $agenda->deskripsi }} (Bidang: {{ $agenda->bidang }})"
                     data-poster="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=500&auto=format&fit=crop">
-                    <!-- Bubble tanggal diposisikan persis di tengah secara vertikal -->
                     <div class="agenda-date-box">
                         <span style="font-size: 1.1rem; display: block; line-height: 1;">{{ $shortDate }}</span>
                         <span style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.85;">{{ $monthName }}</span>
                     </div>
-                    <!-- Thumbnail hanya menampilkan Judul dengan ukuran font dikecilkan pas agar tidak kepotong -->
                     <div class="agenda-content-box">
                         <h4>{{ $agenda->judul }}</h4>
                         <span class="agenda-hint">🔍 Klik untuk lihat detail</span>
@@ -1300,14 +1270,14 @@
         });
 
         // ==========================================
-        // 1. INISIALISASI CHART.JS (LOGIKA DROPDOWN DIPERBARUI)
+        // 1. INISIALISASI CHART.JS
         // ==========================================
         const monthLabelsFull = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];
 
         const allYearsData = @json($allYearsChartData);
 
         const indikatorLabel = {
-            total: 'Data Ekspor ',
+            total: 'Data Ekspor',
             non_migas: 'Data Ekspor (Non Migas)',
             migas: 'Data Ekspor (Migas)'
         };
@@ -1331,7 +1301,7 @@
             };
             const labels = yearData.labels.map(bulan => monthLabelsFull[bulan - 1]);
 
-            if (chartTitleEl) chartTitleEl.textContent = indikatorLabel[indikator] || 'Data Ekspor (Total)';
+            if (chartTitleEl) chartTitleEl.textContent = indikatorLabel[indikator] || 'Data Ekspor';
 
             const canvasCtx = ctx.getContext('2d');
             
@@ -1341,7 +1311,6 @@
 
             let datasetsConfig = [];
 
-            // 🟢 Tampilkan baris yang sesuai dengan dropdown pilihan
             if (indikator === 'total') {
                 datasetsConfig = [
                     {
@@ -1637,6 +1606,5 @@
     });
 </script>
 
-<!-- Script cadangan dari public/js -- >
 <script src="{{ asset('js/script.js') }}"></script>
 @endpush

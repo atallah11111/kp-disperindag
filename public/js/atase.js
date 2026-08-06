@@ -121,6 +121,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function buildPopup(o) {
         const typeLabel = o.jenis === 'atase' ? 'Atase Perdagangan' : 'ITPC';
         const badgeColor = o.jenis === 'atase' ? '#8b5cf6' : '#f59e0b';
+        const flagClass = o.country_code ? ` fi fi-${String(o.country_code).toLowerCase()}` : '';
 
         let contactRows = '';
         if (o.alamat) contactRows += `<div><i class="fas fa-map-pin" style="width:16px;"></i> ${o.alamat}</div>`;
@@ -131,9 +132,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
         return `
             <div style="min-width:220px;">
-                <div style="margin-bottom:6px;">
-                    <strong style="color:#0a1628;font-size:14px;">${o.nama}</strong><br>
-                    <span style="font-size:11px;color:#6b7280;">${o.negara}</span>
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                    <span class="${flagClass.trim()}" style="font-size:24px;border-radius:3px;"></span>
+                    <div>
+                        <strong style="color:#0a1628;font-size:14px;">${o.nama}</strong><br>
+                        <span style="font-size:11px;color:#6b7280;">${o.negara}</span>
+                    </div>
                 </div>
                 <div style="margin:8px 0 4px;">
                     <span style="background:${badgeColor};color:#fff;padding:2px 10px;border-radius:999px;font-size:10px;font-weight:600;">${typeLabel}</span>

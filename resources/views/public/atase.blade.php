@@ -339,8 +339,8 @@
        DESAIN KARTU NEGARA: PRESISI 4 KOLOM, MENONJOL, BADGE GRADIENT
        ================================================== */
     .atase-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
+         display: grid;
+         grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
         gap: 20px; 
         padding-top: 10px;
         padding-bottom: 15px; 
@@ -348,8 +348,14 @@
         z-index: 5;
     }
 
-    @media (max-width: 1200px) { .atase-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 900px) { .atase-grid { grid-template-columns: repeat(2, 1fr); } }
+    .office-flag-wrap .fi {
+        width: 100%;
+        height: 100%;
+        display: block;
+        background-size: cover;
+        background-position: center;
+    }
+
     @media (max-width: 600px) { .atase-grid { grid-template-columns: 1fr; } }
 
     /* KARTU POLOS PUTIH YANG MENONJOL */
@@ -375,8 +381,8 @@
     }
 
     .office-flag-wrap {
-        width: 42px;
-        height: 30px;
+        width: 48px;
+        height: 34px;
         flex-shrink: 0;
         margin-top: 2px; 
         border-radius: 4px;
@@ -389,32 +395,32 @@
 
     .office-content { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 
-    .office-title-box { min-height: 42px; margin-bottom: 2px; }
+    .office-title-box { min-height: 28px; margin-bottom: 4px; }
 
     .office-title {
-        font-size: 14px;
+        font-size: 15px;
         font-weight: 800;
         color: #0f172a;
-        line-height: 1.4;
+        line-height: 1.35;
         margin: 0;
         display: -webkit-box;
-        -webkit-line-clamp: 2;
+        -webkit-line-clamp: 3;
         -webkit-box-orient: vertical;
         overflow: hidden;
     }
 
-    .office-location { font-size: 11.5px; font-weight: 600; color: #64748b; margin: 0 0 10px 0; }
+    .office-location { font-size: 12px; font-weight: 600; color: #64748b; margin: 0 0 6px 0; }
 
     /* BADGE GRADIENT */
     .office-badge {
         display: inline-block;
-        font-size: 10px;
+        font-size: 11.5px;
         font-weight: 700;
-        padding: 5px 12px;
+        padding: 6px 14px;
         border-radius: 12px; 
         letter-spacing: 0.3px;
         align-self: flex-start;
-        margin-bottom: 14px;
+        margin-bottom: 10px;
         color: #ffffff; 
         border: none;
     }
@@ -433,8 +439,8 @@
     .contact-row {
         display: flex;
         align-items: flex-start;
-        gap: 8px;
-        font-size: 11.5px;
+        gap: 6px;
+        font-size: 12px;
         color: #475569;
         font-weight: 600;
         line-height: 1.4;
@@ -581,8 +587,7 @@
                     @foreach ($offices as $o)
                         <div>
                             <div class="office-flag-wrap">
-                                <i class="fas {{ $o->jenis === 'atase' ? 'fa-building' : 'fa-chart-line' }}"
-                                   style="color: {{ $o->jenis === 'atase' ? '#7c3aed' : '#ea580c' }}; font-size: 20px; padding: 5px;"></i>
+                                <span class="fi fi-{{ strtolower($o->country_code ?? 'xx') }}"></span>
                             </div>
                             <div class="office-content">
                                 <div class="office-title-box">

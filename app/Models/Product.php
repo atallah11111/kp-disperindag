@@ -21,4 +21,9 @@ class Product extends Model
     {
         return $this->belongsTo(Negara::class, 'negara_id');
     }
+
+    public function regulasiSyaratMutu()
+    {
+        return $this->hasMany(RegulasiSyaratMutu::class, 'produk_id');
+    }
 }

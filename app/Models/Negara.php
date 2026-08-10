@@ -35,4 +35,9 @@ class Negara extends Model
     {
         return $this->hasMany(Product::class);
     }
+
+    public function regulasiSyaratMutu()
+    {
+        return $this->hasMany(RegulasiSyaratMutu::class, 'negara_id');
+    }
 }

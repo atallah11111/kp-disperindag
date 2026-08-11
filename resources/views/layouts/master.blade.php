@@ -138,7 +138,7 @@ footer {
         <div class="header-inner">
             <div class="logo-box">
                 <img src="{{ asset('/images/jatimprov.png') }}" alt="Pemprov Jatim" class="logo-img" />
-                <img src="{{ asset('/images/logo-melesat.svg') }}" alt="Jatim Melesat" class="logo-img" />
+                <img src="{{ asset('/images/logo-melesat-putih-final.png') }}" alt="Jatim Melesat" class="logo-img" />
             </div>
             
             <nav>
@@ -146,7 +146,7 @@ footer {
                 <a href="{{ route('komoditas.index') }}" class="{{ Request::is('komoditas*') ? 'active' : '' }}">Komoditas Ekspor</a>
                 <a href="{{ route('public.atase') }}" class="{{ Request::is('atase') ? 'active' : '' }}">Pejabat Atase dan ITPC</a>
 
-                <a href="#">Cek HS Code</a>
+                <a href="{{ route('hscode.index') }}" class="{{ Request::is('cek-hs-code*') ? 'active' : '' }}">Cek HS Code</a>
                 
                 {{-- LAYANAN DROPDOWN (hidden, tinggal unhide kalo mau dipake) --}}
                 {{-- <div class="nav-dropdown">
@@ -181,7 +181,7 @@ footer {
         <div class="footer-box">
             <!-- Info Kiri -->
             <div class="footer-info">
-                <img src="{{ asset('/images/logo-melesat1.svg') }}" alt="Jatim Melesat" style="height:45px;" />
+                <img src="{{ asset('/images/logo-melesat.svg') }}" alt="Jatim Melesat" style="height:45px;" />
                 <div style="line-height: 1.4; font-size: 0.85rem;">
                     <p style="margin: 0; color: #f8fafc; font-weight: 600;">Dinas Perindustrian dan Perdagangan</p>
                     <p style="margin: 0; color: #94a3b8;">Provinsi Jawa Timur</p>

@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    // Chatbot Indag Jatim (Node.js backend)
+    'chatbot' => [
+        'base_url'   => env('CHATBOT_API_URL', 'https://chatbot.indagjatim.com'),
+        'api_key'    => env('CHATBOT_API_KEY', ''),
+        'timeout'    => (int) env('CHATBOT_TIMEOUT', 60),
+        'verify_ssl' => filter_var(env('CHATBOT_VERIFY_SSL', true), FILTER_VALIDATE_BOOLEAN),
+    ],
+
 ];

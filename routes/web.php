@@ -69,3 +69,7 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     // Logout
     Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout');
 });
+
+use App\Http\Controllers\ChatbotController;
+
+Route::post('/api/chatbot', [ChatbotController::class, 'ask'])->name('chatbot.ask');

@@ -7,6 +7,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
+<!-- CSRF TOKEN UNTUK AJAX -->
+<meta name="csrf-token" content="{{ csrf_token() }}">
+
 <!-- 🟢 KUSTOMISASI CSS UNTUK MAP, DASHBOARD, VIDEO HERO, MODAL, & STATS -->
 <style>
     /* 🔴 EFEK SCROLL HALUS & FONT UTAMA */
@@ -1067,6 +1070,29 @@
         align-self: flex-end; border-radius: 16px 16px 4px 16px;
         box-shadow: 0 4px 12px rgba(234, 88, 12, 0.2);
     }
+
+    /* ANIMASI TYPING DOTS (MENUNGGU RESPON AI) */
+    .typing-dots {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 0;
+    }
+    .typing-dots span {
+        width: 6px;
+        height: 6px;
+        background-color: #94a3b8;
+        border-radius: 50%;
+        animation: typingBlink 1.4s infinite ease-in-out both;
+    }
+    .typing-dots span:nth-child(1) { animation-delay: 0s; }
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typingBlink {
+        0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+        40% { opacity: 1; transform: scale(1.2); }
+    }
     
     /* TEMPLATE PERTANYAAN (SUGGESTIONS) */
     .chat-suggestions {
@@ -1372,17 +1398,17 @@
     </div>
 </div>
 
-<!-- ===== TOMBOL FLOATING CHATBOT (DYNAMIC PILL AESTHETIC - ANTI BROKEN IMAGE) ===== -->
+<!-- ===== TOMBOL FLOATING CHATBOT (DYNAMIC PILL AESTHETIC) ===== -->
 <div class="modern-chatbot-btn" onclick="toggleChatWindow()">
     <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
         <path d="M9 12h.01"></path>
         <path d="M15 12h.01"></path>
     </svg>
-    <span class="chatbot-hover-text"> Konsul  ekspor? Tanya Min-Dag aja</span>
+    <span class="chatbot-hover-text"> Konsul ekspor? Tanya Min-Dag aja</span>
 </div>
 
-<!-- ===== JENDELA CHATBOT INTERAKTIF (PREMIUM REDESIGN) ===== -->
+<!-- ===== JENDELA CHATBOT INTERAKTIF (DENGAN DUKUNGAN API REAL-TIME) ===== -->
 <div class="chat-window" id="chatWindow">
     <div class="chat-header">
         <div class="chat-header-info">
@@ -1819,7 +1845,7 @@
         });
 
         // ==========================================
-        // 🤖 TAMBAHAN FITUR: LOGIKA CHATBOT AI INTERAKTIF
+        // 🤖 INTEGRASI CHATBOT AI INTERAKTIF (REAL API)
         // ==========================================
         window.toggleChatWindow = function() {
             const chatWindow = document.getElementById('chatWindow');
@@ -1839,37 +1865,82 @@
             sendChatMessage();
         }
 
-        window.sendChatMessage = function() {
+        window.sendChatMessage = async function() {
             const input = document.getElementById('chatInput');
             const text = input.value.trim();
             if (!text) return;
 
+            // 1. Tampilkan pesan user ke layar
             appendMessage('human', text);
             input.value = '';
 
-            setTimeout(() => {
-                const lowerText = text.toLowerCase();
-                const keywords = ['ekspor', 'komoditas', 'potensi', 'data', 'itpc', 'atase', 'dokumen', 'negara', 'syarat', 'buyer', 'hs code', 'unggulan'];
-                let isFamiliar = keywords.some(kw => lowerText.includes(kw));
+            // 2. Tampilkan animasi "Typing Indicator"
+            const typingId = showTypingIndicator();
 
-                if (isFamiliar) {
-                    appendMessage('ai', 'Berdasarkan data yang saya miliki, Jawa Timur memiliki potensi ekspor besar terkait hal tersebut. Anda dapat mengecek detailnya melalui menu <b>Komoditas Ekspor</b> atau melihat sebaran negara pada <b>Peta Pasar Potensial</b> di halaman ini.');
+            try {
+                // 3. Kirim permintaan via AJAX ke backend Laravel
+                const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+                const response = await fetch("{{ route('chatbot.ask') }}", {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken || '',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({ message: text })
+                });
+
+                const data = await response.json();
+                removeTypingIndicator(typingId);
+
+                if (data && data.reply) {
+                    appendMessage('ai', data.reply);
                 } else {
-                    const waNumber = '6281234567890'; 
-                    const waMessage = 'Halo CS Jatim Melesat, saya butuh bantuan terkait: ' + text;
-                    const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMessage)}`;
-                    
-                    const fallbackHTML = `
-                        Maaf, saya tidak menemukan informasi terkait <b>"${text}"</b> dalam sistem saya.<br><br>
-                        Untuk bantuan lebih spesifik, silakan hubungi tim Customer Service kami di nomor <b>0812-3456-7890</b> atau klik tombol di bawah ini:<br><br>
-                        <a href="${waLink}" target="_blank" style="display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg, #25D366 0%, #128C7E 100%); color:white; padding:8px 14px; border-radius:8px; text-decoration:none; font-weight:700; font-size:12px; box-shadow:0 4px 10px rgba(37, 211, 102, 0.3); margin-top:4px;">
-                            💬 Chat WhatsApp CS
-                        </a>
-                    `;
-                    
-                    appendMessage('ai', fallbackHTML);
+                    showFallbackMessage(text);
                 }
-            }, 800);
+
+            } catch (error) {
+                console.error("Chatbot API Error:", error);
+                removeTypingIndicator(typingId);
+                showFallbackMessage(text);
+            }
+        }
+
+        function showTypingIndicator() {
+            const id = 'typing-' + Date.now();
+            const typingHTML = `
+                <div class="typing-dots">
+                    <span></span><span></span><span></span>
+                </div>
+            `;
+            const chatBody = document.getElementById('chatBody');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `chat-message message-ai`;
+            msgDiv.id = id;
+            msgDiv.innerHTML = typingHTML;
+            chatBody.appendChild(msgDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+            return id;
+        }
+
+        function removeTypingIndicator(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        function showFallbackMessage(userText) {
+            const waNumber = '6281234567890'; 
+            const waMessage = 'Halo CS Jatim Melesat, saya butuh bantuan terkait: ' + userText;
+            const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMessage)}`;
+            
+            const fallbackHTML = `
+                Maaf, terjadi kendala saat terhubung ke server AI.<br><br>
+                Silakan hubungi tim Customer Service kami melalui WhatsApp:<br><br>
+                <a href="${waLink}" target="_blank" style="display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg, #25D366 0%, #128C7E 100%); color:white; padding:8px 14px; border-radius:8px; text-decoration:none; font-weight:700; font-size:12px; box-shadow:0 4px 10px rgba(37, 211, 102, 0.3); margin-top:4px;">
+                    💬 Chat WhatsApp CS
+                </a>
+            `;
+            appendMessage('ai', fallbackHTML);
         }
 
         function appendMessage(sender, text) {

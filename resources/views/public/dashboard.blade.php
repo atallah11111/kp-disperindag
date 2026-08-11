@@ -228,7 +228,6 @@
         opacity: 1;
     }
 
-    /* 🟢 KOTAK IKON DIPERBESAR PROPORSIONAL */
     .stat-card .icon-shape {
         width: 48px; 
         height: 48px; 
@@ -312,6 +311,11 @@
         color: #10b981;
         background: rgba(16, 185, 129, 0.1);
     }
+    
+    .stat-card .trend-down {
+        color: #ef4444;
+        background: rgba(239, 68, 68, 0.1);
+    }
 
     .stat-card .trend-neutral {
         color: #64748b;
@@ -375,7 +379,7 @@
         gap: 8px;
     }
 
-    /* === ANIMATED MAP TITLE & STYLING (EFEK GLOW DIKURANGI HINGGA HALUS) === */
+    /* === ANIMATED MAP TITLE & STYLING === */
     @keyframes mapTitleGlow {
         0%, 100% { text-shadow: 0 0 4px rgba(14, 165, 233, 0.15); }
         50% { text-shadow: 0 0 10px rgba(14, 165, 233, 0.35); }
@@ -592,7 +596,7 @@
     /* === POP-UP TOAST REMINDER STYLES === */
     .reminder-toast {
         position: fixed;
-        bottom: 40px;
+        bottom: 110px; 
         right: 40px;
         background: rgba(255, 255, 255, 0.95);
         backdrop-filter: blur(16px);
@@ -601,7 +605,7 @@
         border-radius: 20px;
         box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(226, 232, 240, 0.5);
         width: 380px;
-        z-index: 999999;
+        z-index: 999998;
         transform: translateX(120%) translateY(20px) scale(0.9);
         opacity: 0;
         transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -937,6 +941,163 @@
         margin-bottom: 6px;
         letter-spacing: -0.2px;
     }
+
+    /* =========================================================
+       🤖 FLOATING CHATBOT BUTTON (DYNAMIC PILL AESTHETIC)
+       ========================================================= */
+    .modern-chatbot-btn {
+        position: fixed; 
+        bottom: 30px; 
+        right: 30px; 
+        display: flex; 
+        align-items: center; 
+        justify-content: flex-start;
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        border-radius: 50px; 
+        width: 64px; 
+        height: 64px;
+        padding: 0 16px;
+        box-shadow: 0 15px 35px -5px rgba(15, 23, 42, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1);
+        cursor: pointer; 
+        z-index: 999999;
+        transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        overflow: hidden;
+        animation: floatIdle 3s ease-in-out infinite;
+    }
+
+    .modern-chatbot-btn.hide {
+        transform: scale(0);
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    @keyframes floatIdle {
+        0% { transform: translateY(0); box-shadow: 0 15px 35px -5px rgba(15, 23, 42, 0.3); }
+        50% { transform: translateY(-6px); box-shadow: 0 20px 40px -5px rgba(245, 158, 11, 0.3); }
+        100% { transform: translateY(0); box-shadow: 0 15px 35px -5px rgba(15, 23, 42, 0.3); }
+    }
+
+    /* Efek memanjang saat di-hover */
+    .modern-chatbot-btn:hover {
+        animation-play-state: paused;
+        width: 295px; 
+        background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); 
+        box-shadow: 0 20px 40px rgba(234, 88, 12, 0.4);
+    }
+
+    .modern-chatbot-btn svg {
+        min-width: 32px;
+        min-height: 32px;
+        color: #fbbf24; 
+        transition: all 0.4s ease;
+    }
+
+    .modern-chatbot-btn:hover svg {
+        color: #ffffff; 
+        transform: rotate(-10deg) scale(1.1);
+    }
+
+    .chatbot-hover-text {
+        color: #ffffff;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        white-space: nowrap;
+        opacity: 0;
+        transform: translateX(15px);
+        transition: all 0.3s ease;
+        margin-left: 12px;
+    }
+
+    .modern-chatbot-btn:hover .chatbot-hover-text {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .modern-chatbot-btn:active {
+        animation: none;
+        transform: scale(0.95);
+    }
+
+    /* =========================================================
+       💬 JENDELA CHAT ELEGAN (PREMIUM REDESIGN)
+       ========================================================= */
+    .chat-window {
+        position: fixed; bottom: 30px; right: 30px; 
+        width: 350px; height: 500px; 
+        background: #ffffff; border-radius: 24px; 
+        box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.3), 0 0 0 1px rgba(226, 232, 240, 0.5);
+        display: flex; flex-direction: column; z-index: 999999;
+        transform: scale(0.9) translateY(20px); opacity: 0; visibility: hidden;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); overflow: hidden;
+    }
+    .chat-window.show { transform: scale(1) translateY(0); opacity: 1; visibility: visible; }
+    
+    .chat-header {
+        background: #0f172a; 
+        padding: 18px 20px; color: white; display: flex; justify-content: space-between; align-items: center;
+        border-bottom: 4px solid #ea580c; 
+        border-radius: 24px 24px 0 0;
+    }
+    .chat-header-info { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14.5px; letter-spacing: 0.3px; }
+    .chat-header-info svg { color: #f59e0b; }
+    
+    .chat-close-btn { 
+        background: rgba(255,255,255,0.1); border: none; color: white; width: 28px; height: 28px; 
+        border-radius: 50%; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+        transition: background 0.2s;
+    }
+    .chat-close-btn:hover { background: rgba(239, 68, 68, 0.9); }
+    
+    .chat-body { 
+        flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; 
+        background: #f8fafc;
+    }
+    .chat-message { 
+        max-width: 85%; padding: 12px 16px; font-size: 12.5px; line-height: 1.5; 
+        word-wrap: break-word; 
+    }
+    .message-ai { 
+        background: #ffffff; border: 1px solid #e2e8f0; align-self: flex-start; 
+        color: #1e293b; border-radius: 16px 16px 16px 4px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .message-human { 
+        background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); color: white; 
+        align-self: flex-end; border-radius: 16px 16px 4px 16px;
+        box-shadow: 0 4px 12px rgba(234, 88, 12, 0.2);
+    }
+    
+    /* TEMPLATE PERTANYAAN (SUGGESTIONS) */
+    .chat-suggestions {
+        display: flex; flex-wrap: nowrap; gap: 8px; padding: 12px 16px; 
+        background: #ffffff; overflow-x: auto; border-top: 1px solid #f1f5f9;
+    }
+    .chat-suggestions::-webkit-scrollbar { display: none; }
+    .suggestion-btn {
+        background: #fff7ed; color: #ea580c; border: 1px solid #fed7aa;
+        padding: 6px 14px; border-radius: 50px; font-size: 11px; font-weight: 600; 
+        cursor: pointer; transition: all 0.2s; white-space: nowrap; flex-shrink: 0;
+    }
+    .suggestion-btn:hover { background: #ffedd5; color: #c2410c; border-color: #fdba74; }
+
+    .chat-input-area { 
+        display: flex; padding: 12px 16px; background: white; 
+        gap: 10px; align-items: center; padding-bottom: 16px;
+    }
+    .chat-input-area input { 
+        flex: 1; background: #f1f5f9; border: 1px solid transparent; border-radius: 50px; 
+        padding: 10px 16px; font-size: 12.5px; outline: none; transition: all 0.2s; font-family: inherit; color: #0f172a;
+    }
+    .chat-input-area input:focus { background: #ffffff; border-color: #f59e0b; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1); }
+    .chat-input-area input::placeholder { color: #94a3b8; }
+    
+    .chat-input-area button { 
+        background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); border: none; color: white; width: 38px; height: 38px; 
+        border-radius: 50%; display: flex; justify-content: center; align-items: center; 
+        cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); flex-shrink:0;
+    }
+    .chat-input-area button:hover { transform: scale(1.05) rotate(-10deg); box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3); }
 </style>
 @endpush
 
@@ -1210,6 +1371,59 @@
         <p id="modalAgendaDesc" class="modal-agenda-desc">Deskripsi lengkap agenda akan tampil di sini.</p>
     </div>
 </div>
+
+<!-- ===== TOMBOL FLOATING CHATBOT (DYNAMIC PILL AESTHETIC - ANTI BROKEN IMAGE) ===== -->
+<div class="modern-chatbot-btn" onclick="toggleChatWindow()">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        <path d="M9 12h.01"></path>
+        <path d="M15 12h.01"></path>
+    </svg>
+    <span class="chatbot-hover-text"> Konsul  ekspor? Tanya Min-Dag aja</span>
+</div>
+
+<!-- ===== JENDELA CHATBOT INTERAKTIF (PREMIUM REDESIGN) ===== -->
+<div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+        <div class="chat-header-info">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="10" rx="2" ry="2"></rect>
+                <circle cx="12" cy="5" r="2"></circle>
+                <path d="M12 7v4"></path>
+                <line x1="8" y1="16" x2="8.01" y2="16" stroke-width="3"></line>
+                <line x1="16" y1="16" x2="16.01" y2="16" stroke-width="3"></line>
+            </svg>
+            <span>AI Assistant Ekspor</span>
+        </div>
+        <button class="chat-close-btn" onclick="toggleChatWindow()">&times;</button>
+    </div>
+    
+    <div class="chat-body" id="chatBody">
+        <div class="chat-message message-ai">
+            Halo! Saya AI Assistant Jatim Melesat. Ada yang bisa saya bantu terkait informasi dan potensi ekspor Jawa Timur?
+        </div>
+    </div>
+    
+    <!-- TEMPLATE 5 PERTANYAAN -->
+    <div class="chat-suggestions">
+        <button class="suggestion-btn" onclick="askQuestion('Syarat Ekspor')">Syarat Ekspor</button>
+        <button class="suggestion-btn" onclick="askQuestion('Komoditas Unggulan')">Komoditas Unggulan</button>
+        <button class="suggestion-btn" onclick="askQuestion('Cara Cari Buyer')">Cara Cari Buyer</button>
+        <button class="suggestion-btn" onclick="askQuestion('Negara Tujuan')">Negara Tujuan</button>
+        <button class="suggestion-btn" onclick="askQuestion('Cek HS Code')">Cek HS Code</button>
+    </div>
+
+    <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Ketik pertanyaan..." onkeypress="handleChatKeyPress(event)">
+        <button onclick="sendChatMessage()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+        </button>
+    </div>
+</div>
+
 @endsection
 
 @push('scripts')
@@ -1603,6 +1817,70 @@
                 closeModal();
             }
         });
+
+        // ==========================================
+        // 🤖 TAMBAHAN FITUR: LOGIKA CHATBOT AI INTERAKTIF
+        // ==========================================
+        window.toggleChatWindow = function() {
+            const chatWindow = document.getElementById('chatWindow');
+            const floatingBtn = document.querySelector('.modern-chatbot-btn');
+            
+            chatWindow.classList.toggle('show');
+            floatingBtn.classList.toggle('hide'); 
+        }
+
+        window.handleChatKeyPress = function(e) {
+            if (e.key === 'Enter') sendChatMessage();
+        }
+
+        window.askQuestion = function(questionText) {
+            const input = document.getElementById('chatInput');
+            input.value = questionText;
+            sendChatMessage();
+        }
+
+        window.sendChatMessage = function() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            appendMessage('human', text);
+            input.value = '';
+
+            setTimeout(() => {
+                const lowerText = text.toLowerCase();
+                const keywords = ['ekspor', 'komoditas', 'potensi', 'data', 'itpc', 'atase', 'dokumen', 'negara', 'syarat', 'buyer', 'hs code', 'unggulan'];
+                let isFamiliar = keywords.some(kw => lowerText.includes(kw));
+
+                if (isFamiliar) {
+                    appendMessage('ai', 'Berdasarkan data yang saya miliki, Jawa Timur memiliki potensi ekspor besar terkait hal tersebut. Anda dapat mengecek detailnya melalui menu <b>Komoditas Ekspor</b> atau melihat sebaran negara pada <b>Peta Pasar Potensial</b> di halaman ini.');
+                } else {
+                    const waNumber = '6281234567890'; 
+                    const waMessage = 'Halo CS Jatim Melesat, saya butuh bantuan terkait: ' + text;
+                    const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMessage)}`;
+                    
+                    const fallbackHTML = `
+                        Maaf, saya tidak menemukan informasi terkait <b>"${text}"</b> dalam sistem saya.<br><br>
+                        Untuk bantuan lebih spesifik, silakan hubungi tim Customer Service kami di nomor <b>0812-3456-7890</b> atau klik tombol di bawah ini:<br><br>
+                        <a href="${waLink}" target="_blank" style="display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg, #25D366 0%, #128C7E 100%); color:white; padding:8px 14px; border-radius:8px; text-decoration:none; font-weight:700; font-size:12px; box-shadow:0 4px 10px rgba(37, 211, 102, 0.3); margin-top:4px;">
+                            💬 Chat WhatsApp CS
+                        </a>
+                    `;
+                    
+                    appendMessage('ai', fallbackHTML);
+                }
+            }, 800);
+        }
+
+        function appendMessage(sender, text) {
+            const chatBody = document.getElementById('chatBody');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `chat-message message-${sender}`;
+            msgDiv.innerHTML = text;
+            chatBody.appendChild(msgDiv);
+            
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
     });
 </script>
 

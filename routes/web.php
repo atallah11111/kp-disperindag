@@ -6,6 +6,7 @@ use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AgendaController;
 use App\Http\Controllers\AtaseController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\HsCodeController;
 use App\Http\Controllers\KomoditasController;
 use Illuminate\Support\Facades\Route;
 
@@ -26,6 +27,10 @@ Route::get('/komoditas/{id}/regulasi/{slug}', [KomoditasController::class, 'show
 
 // Atase
 Route::get('/atase', [AtaseController::class, 'index'])->name('public.atase');
+
+// Cek HS Code
+Route::get('/cek-hs-code', [HsCodeController::class, 'index'])->name('hscode.index');
+Route::get('/cek-hs-code/{id}', [HsCodeController::class, 'detail'])->name('hscode.detail');
 
 // Tentang Kami
 Route::get('/tentang-kami', function () {

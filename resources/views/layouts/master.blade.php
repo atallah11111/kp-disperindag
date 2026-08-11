@@ -146,7 +146,7 @@ footer {
                 <a href="{{ route('komoditas.index') }}" class="{{ Request::is('komoditas*') ? 'active' : '' }}">Komoditas Ekspor</a>
                 <a href="{{ route('public.atase') }}" class="{{ Request::is('atase') ? 'active' : '' }}">Pejabat Atase dan ITPC</a>
 
-                <a href="#">Cek HS Code</a>
+                <a href="{{ route('hscode.index') }}" class="{{ Request::is('cek-hs-code*') ? 'active' : '' }}">Cek HS Code</a>
                 
                 {{-- LAYANAN DROPDOWN (hidden, tinggal unhide kalo mau dipake) --}}
                 {{-- <div class="nav-dropdown">

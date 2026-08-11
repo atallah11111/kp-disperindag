@@ -22,6 +22,7 @@ Route::get('/dashboard', [HomeController::class, 'index'])->name('public.dashboa
 // Komoditas Ekspor
 Route::get('/komoditas', [KomoditasController::class, 'index'])->name('komoditas.index');
 Route::get('/komoditas/{id}', [KomoditasController::class, 'show'])->name('komoditas.detail');
+Route::get('/komoditas/{id}/regulasi/{slug}', [KomoditasController::class, 'showNegara'])->name('komoditas.negara');
 
 // Atase
 Route::get('/atase', [AtaseController::class, 'index'])->name('public.atase');

@@ -1,9 +1,5 @@
 @extends('layouts.master')
 
-@php
-    use Illuminate\Support\Str;
-@endphp
-
 @section('title', $product->nama_produk . ' - Komoditas Ekspor')
 
 @push('styles')
@@ -173,26 +169,11 @@
         font-weight: 700;
     }
 
-    .commodity-regulation-list {
+    /* === GRID NEGARA === */
+    .commodity-negara-grid {
         display: grid;
-        gap: 18px;
-    }
-
-    .commodity-regulation-card {
-        padding: 24px;
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 18px;
-        box-shadow: 0 12px 26px -22px rgba(15, 23, 42, 0.45);
-    }
-
-    .commodity-regulation-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
         gap: 16px;
-        padding-bottom: 16px;
-        border-bottom: 1px solid #e2e8f0;
     }
 
     .commodity-country {
@@ -200,24 +181,131 @@
         align-items: center;
         gap: 10px;
         color: #0f172a;
-        font-size: 1.1rem;
+        font-size: 1rem;
         font-weight: 800;
     }
 
     .commodity-country .fi {
-        font-size: 1.35rem;
+        font-size: 1.2rem;
         border-radius: 3px;
         box-shadow: 0 2px 7px rgba(15, 23, 42, 0.18);
     }
 
-    .commodity-regulation-date {
-        color: #64748b;
-        font-size: 12px;
-        font-weight: 700;
-        text-align: right;
+    .commodity-negara-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 18px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        box-shadow: 0 8px 20px -14px rgba(15, 23, 42, 0.35);
+        transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     }
 
-    .commodity-summary {
+    .commodity-negara-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 28px -16px rgba(15, 23, 42, 0.4);
+        border-color: #bae6fd;
+    }
+
+    .commodity-negara-actions {
+        display: flex;
+        gap: 8px;
+    }
+
+    .commodity-btn-ringkasan,
+    .commodity-btn-detail {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px 12px;
+        border: 0;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .commodity-btn-ringkasan {
+        flex: 1;
+        color: #0369a1;
+        background: #e0f2fe;
+    }
+
+    .commodity-btn-ringkasan:hover {
+        background: #bae6fd;
+    }
+
+    .commodity-btn-detail {
+        flex: 1;
+        color: #475569;
+        background: #f1f5f9;
+    }
+
+    .commodity-btn-detail:hover {
+        color: #ffffff;
+        background: #0284c7;
+    }
+
+    /* === MODAL RINGKASAN === */
+    .commodity-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        align-items: center;
+        justify-content: center;
+        background: rgba(15, 23, 42, 0.85);
+        backdrop-filter: blur(8px);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .commodity-modal.show {
+        display: flex;
+        opacity: 1;
+    }
+
+    .commodity-modal-content {
+        position: relative;
+        width: 90%;
+        max-width: 560px;
+        max-height: 80vh;
+        overflow-y: auto;
+        padding: 28px;
+        background: #ffffff;
+        border-radius: 20px;
+        transform: scale(0.8) translateY(20px);
+        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .commodity-modal.show .commodity-modal-content {
+        transform: scale(1) translateY(0);
+    }
+
+    .commodity-modal-close {
+        position: absolute;
+        top: 14px;
+        right: 18px;
+        color: #94a3b8;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+        line-height: 1;
+        transition: color 0.2s;
+    }
+
+    .commodity-modal-close:hover {
+        color: #0f172a;
+    }
+
+    .commodity-modal-summary {
         margin-top: 18px;
         padding: 16px 18px;
         border-left: 3px solid #38bdf8;
@@ -225,74 +313,39 @@
         background: #f0f9ff;
     }
 
-    .commodity-summary p {
+    .commodity-modal-summary p {
         margin: 0 0 8px;
         color: #334155;
         font-size: 14px;
         line-height: 1.65;
     }
 
-    .commodity-summary p:last-child {
+    .commodity-modal-summary p:last-child {
         margin-bottom: 0;
     }
 
-    .commodity-regulation-body {
-        margin-top: 18px;
-    }
-
-    .commodity-regulation-body h3 {
-        margin: 0 0 9px;
-        color: #0f172a;
-        font-size: 14px;
-    }
-
-    .commodity-regulation-text {
-        margin: 0;
-        color: #475569;
-        font-size: 14px;
-        line-height: 1.75;
-        white-space: pre-line;
-    }
-
-    .commodity-regulation-actions {
+    .commodity-modal-actions {
         display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 12px;
-        margin-top: 14px;
+        gap: 10px;
+        margin-top: 22px;
     }
 
-    .commodity-read-more,
-    .commodity-source-link {
-        display: inline-flex;
-        align-items: center;
-        border: 0;
-        border-radius: 9px;
-        font-size: 12px;
-        font-weight: 800;
-        text-decoration: none;
-        cursor: pointer;
-    }
-
-    .commodity-read-more {
-        padding: 9px 13px;
-        color: #0369a1;
-        background: #e0f2fe;
-    }
-
-    .commodity-read-more:hover {
-        background: #bae6fd;
-    }
-
-    .commodity-source-link {
-        padding: 9px 13px;
+    .commodity-btn-tutup {
+        flex: 1;
+        padding: 11px 14px;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        background: #f8fafc;
         color: #475569;
-        background: #f1f5f9;
+        font-size: 13px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: background 0.3s ease, color 0.3s ease;
     }
 
-    .commodity-source-link:hover {
-        color: #0f172a;
+    .commodity-btn-tutup:hover {
         background: #e2e8f0;
+        color: #0f172a;
     }
 
     .commodity-empty {
@@ -318,14 +371,9 @@
             padding: 4px 4px 12px;
         }
 
-        .commodity-regulations-heading,
-        .commodity-regulation-header {
+        .commodity-regulations-heading {
             align-items: flex-start;
             flex-direction: column;
-        }
-
-        .commodity-regulation-date {
-            text-align: left;
         }
     }
 </style>
@@ -370,113 +418,104 @@
                     <p>{{ $stats['totalNegara'] }} negara terdaftar</p>
                 </div>
 
-                @if ($product->regulasiSyaratMutu->isEmpty())
+                @if ($regulasi->isEmpty())
                     <div class="commodity-empty">Belum ada data regulasi untuk produk ini.</div>
                 @else
-                    <div class="commodity-regulation-list">
-                        @foreach ($product->regulasiSyaratMutu as $regulasi)
-                            @php
-                                $executiveSummary = $regulasi->executive_summary;
-                                if (is_string($executiveSummary)) {
-                                    $decodedSummary = json_decode($executiveSummary, true);
-                                    $executiveSummary = json_last_error() === JSON_ERROR_NONE
-                                        ? $decodedSummary
-                                        : [$executiveSummary];
-                                }
-                                $executiveSummary = is_array($executiveSummary)
-                                    ? array_values(array_filter($executiveSummary, fn ($line) => trim((string) $line) !== ''))
-                                    : [];
-                                $fullText = trim((string) $regulasi->isi_regulasi_text);
-                                $copyId = 'regulasi-copy-' . $regulasi->id;
-                                $hasMoreText = mb_strlen($fullText) > 300;
-                            @endphp
-
-                            <article class="commodity-regulation-card">
-                                <div class="commodity-regulation-header">
-                                    <div class="commodity-country">
-                                        @if ($regulasi->negara)
-                                            <span class="{{ $regulasi->negara->flag_class }}" aria-hidden="true"></span>
-                                            <span>{{ $regulasi->negara->nama_negara_id }}</span>
-                                        @else
-                                            <span>Negara tujuan tidak tersedia</span>
-                                        @endif
-                                    </div>
-                                    <div class="commodity-regulation-date">
-                                        Terbit: {{ $regulasi->tanggal_terbit ?: '-' }}
-                                    </div>
+                    <div class="commodity-negara-grid">
+                        @foreach ($regulasi as $item)
+                            <div class="commodity-negara-card">
+                                <div class="commodity-country">
+                                    <span class="{{ $item->negara->flag_class }}" aria-hidden="true"></span>
+                                    <span>{{ $item->negara->nama_negara_id }}</span>
                                 </div>
-
-                                @if ($executiveSummary)
-                                    <div class="commodity-summary">
-                                        <p class="commodity-detail-eyebrow">Executive summary</p>
-                                        @foreach ($executiveSummary as $summaryLine)
-                                            <p>{{ $summaryLine }}</p>
-                                        @endforeach
-                                    </div>
-                                @endif
-
-                                @if ($fullText !== '')
-                                    <div class="commodity-regulation-body">
-                                        <h3>Ringkasan regulasi</h3>
-                                        <p id="{{ $copyId }}" class="commodity-regulation-text">
-                                            <span data-regulation-preview>{{ Str::limit($fullText, 300) }}</span>
-                                            <span data-regulation-full hidden>{{ $fullText }}</span>
-                                        </p>
-                                        <div class="commodity-regulation-actions">
-                                            @if ($hasMoreText)
-                                                <button
-                                                    type="button"
-                                                    class="commodity-read-more"
-                                                    data-read-more="{{ $copyId }}"
-                                                    aria-expanded="false"
-                                                >Baca Selengkapnya</button>
-                                            @endif
-                                            @if ($regulasi->link_detail)
-                                                <a
-                                                    href="{{ $regulasi->link_detail }}"
-                                                    class="commodity-source-link"
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                >Sumber asli <span aria-hidden="true">&nearr;</span></a>
-                                            @endif
-                                        </div>
-                                    </div>
-                                @elseif ($regulasi->link_detail)
-                                    <div class="commodity-regulation-actions">
-                                        <a
-                                            href="{{ $regulasi->link_detail }}"
-                                            class="commodity-source-link"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                        >Sumber asli <span aria-hidden="true">&nearr;</span></a>
-                                    </div>
-                                @endif
-                            </article>
+                                <div class="commodity-negara-actions">
+                                    <button type="button" class="commodity-btn-ringkasan" data-modal-target="modal-{{ $item->id }}">Ringkasan</button>
+                                    <a href="{{ route('komoditas.negara', ['id' => $product->id, 'slug' => $item->slug]) }}" class="commodity-btn-detail">Detail</a>
+                                </div>
+                            </div>
                         @endforeach
                     </div>
                 @endif
             </section>
         </div>
     </main>
+
+    @foreach ($regulasi as $item)
+        @php
+            $executiveSummary = $item->executive_summary;
+            if (is_string($executiveSummary)) {
+                $decodedSummary = json_decode($executiveSummary, true);
+                $executiveSummary = json_last_error() === JSON_ERROR_NONE
+                    ? $decodedSummary
+                    : [$executiveSummary];
+            }
+            $executiveSummary = is_array($executiveSummary)
+                ? array_values(array_filter($executiveSummary, fn ($line) => trim((string) $line) !== ''))
+                : [];
+        @endphp
+
+        <div id="modal-{{ $item->id }}" class="commodity-modal" role="dialog" aria-modal="true" aria-label="{{ $item->negara->nama_negara_id }} - Ringkasan">
+            <div class="commodity-modal-content">
+                <span class="commodity-modal-close" data-modal-close="modal-{{ $item->id }}">&times;</span>
+                <div class="commodity-country">
+                    <span class="{{ $item->negara->flag_class }}" aria-hidden="true"></span>
+                    <span>{{ $item->negara->nama_negara_id }}</span>
+                </div>
+                <div class="commodity-modal-summary">
+                    @forelse ($executiveSummary as $line)
+                        <p>{{ $line }}</p>
+                    @empty
+                        <p>Ringkasan belum tersedia.</p>
+                    @endforelse
+                </div>
+                <div class="commodity-modal-actions">
+                    <a href="{{ route('komoditas.negara', ['id' => $product->id, 'slug' => $item->slug]) }}" class="commodity-btn-detail">Lihat Detail Lengkap</a>
+                    <button type="button" class="commodity-btn-tutup" data-modal-close="modal-{{ $item->id }}">Tutup</button>
+                </div>
+            </div>
+        </div>
+    @endforeach
 @endsection
 
 @push('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        document.querySelectorAll('[data-read-more]').forEach(function (button) {
-            button.addEventListener('click', function () {
-                const target = document.getElementById(button.dataset.readMore);
-                if (!target) return;
-
-                const preview = target.querySelector('[data-regulation-preview]');
-                const full = target.querySelector('[data-regulation-full]');
-                const expanded = button.getAttribute('aria-expanded') === 'true';
-
-                preview.hidden = !expanded;
-                full.hidden = expanded;
-                button.setAttribute('aria-expanded', String(!expanded));
-                button.textContent = expanded ? 'Baca Selengkapnya' : 'Tampilkan Lebih Sedikit';
+        // Buka modal
+        document.querySelectorAll('[data-modal-target]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const modal = document.getElementById(btn.dataset.modalTarget);
+                if (modal) {
+                    modal.classList.add('show');
+                }
             });
+        });
+
+        // Tutup modal (tombol close & tombol tutup)
+        document.querySelectorAll('[data-modal-close]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const modal = document.getElementById(btn.dataset.modalClose);
+                if (modal) {
+                    modal.classList.remove('show');
+                }
+            });
+        });
+
+        // Tutup saat klik area luar modal-content
+        document.querySelectorAll('.commodity-modal').forEach(function (modal) {
+            modal.addEventListener('click', function (e) {
+                if (e.target === modal) {
+                    modal.classList.remove('show');
+                }
+            });
+        });
+
+        // Tutup dengan tombol ESC
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.commodity-modal.show').forEach(function (m) {
+                    m.classList.remove('show');
+                });
+            }
         });
     });
 </script>

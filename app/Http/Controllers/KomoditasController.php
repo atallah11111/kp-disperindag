@@ -68,22 +68,31 @@ class KomoditasController extends Controller
 
     public function show($id)
     {
-        $product = Product::query()
-            ->with(['regulasiSyaratMutu.negara'])
-            ->findOrFail($id);
+        $product = Product::query()->findOrFail($id);
 
-        $regulasi = $product->regulasiSyaratMutu
-            ->sortBy(function (RegulasiSyaratMutu $item) {
-                return mb_strtolower($item->negara?->nama_negara_id ?? '');
-            })
+        $regulasi = RegulasiSyaratMutu::with(['negara' => function ($q) {
+            $q->select('id', 'nama_negara_id', 'kode_alpha2');
+        }])
+            ->select('id', 'produk_id', 'negara_id', 'slug', 'executive_summary')
+            ->where('produk_id', $id)
+            ->get()
+            ->sortBy(fn ($item) => mb_strtolower($item->negara?->nama_negara_id ?? ''))
             ->values();
 
-        $product->setRelation('regulasiSyaratMutu', $regulasi);
+        $stats = ['totalNegara' => $regulasi->count()];
 
-        $stats = [
-            'totalNegara' => $regulasi->unique('negara_id')->count(),
-        ];
+        return view('public.detail-komoditas', compact('product', 'regulasi', 'stats'));
+    }
 
-        return view('public.detail-komoditas', compact('product', 'stats'));
+    public function showNegara($id, $slug)
+    {
+        $product = Product::query()->findOrFail($id);
+
+        $regulasi = RegulasiSyaratMutu::with('negara')
+            ->where('produk_id', $id)
+            ->where('slug', $slug)
+            ->firstOrFail();
+
+        return view('public.komoditas-negara-detail', compact('product', 'regulasi'));
     }
 }

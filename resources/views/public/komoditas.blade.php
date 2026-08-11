@@ -334,61 +334,63 @@
     .trend-green { background: rgba(34, 197, 94, 0.1); color: #16a34a; }
 
     /* === FILTER BAR & SORTING === */
-    .top-filter {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 28px;
-        gap: 16px;
-        flex-wrap: wrap;
-    }
-
-    .category-list {
-        display: flex;
+    .sort-form {
+        display: inline-flex;
         align-items: center;
         gap: 10px;
-        flex-wrap: wrap;
     }
 
-    .category-btn {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 10px 20px;
-        background: #ffffff;
-        border-radius: 999px;
-        border: 1px solid #e2e8f0;
-        font-weight: 600;
-        font-size: 13.5px;
+    .sort-label {
+        font-size: 12px;
+        font-weight: 700;
         color: #64748b;
-        cursor: pointer;
-        transition: all .3s ease;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        letter-spacing: 0.3px;
     }
 
-    .category-btn:hover, .category-btn.active {
-        background: #0284c7;
-        color: #ffffff;
-        border-color: #0284c7;
-        box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    .sort-select-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .sort-icon {
+        position: absolute;
+        left: 12px;
+        z-index: 1;
+        font-size: 12px;
+        color: #0284c7;
+        pointer-events: none;
     }
 
     .sort-select {
-        background: #ffffff;
+        appearance: none;
+        -webkit-appearance: none;
+        background: #f8fafc;
         border: 1px solid #e2e8f0;
-        border-radius: 12px;
-        padding: 10px 16px;
+        border-radius: 10px;
+        padding: 10px 34px 10px 34px;
         outline: none;
         cursor: pointer;
         font-weight: 600;
-        font-size: 13.5px;
-        color: #64748b;
+        font-size: 13px;
+        color: #334155;
         font-family: 'Plus Jakarta Sans', sans-serif;
-        transition: border-color .3s ease;
+        background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        transition: border-color .3s ease, box-shadow .3s ease, background-color .3s ease;
+    }
+
+    .sort-select:hover {
+        border-color: #94a3b8;
+        background-color: #ffffff;
     }
 
     .sort-select:focus {
         border-color: #0284c7;
+        box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+        background-color: #ffffff;
     }
 
     /* === SECTION CARDS GENERAL === */
@@ -471,45 +473,26 @@
         transform: scale(1.08);
     }
 
-    .badge-category {
-        position: absolute;
-        top: 12px;
-        left: 12px;
-        background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
-        color: #ffffff;
-        padding: 4px 12px;
-        border-radius: 20px;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.5px;
-        box-shadow: 0 2px 8px rgba(2, 132, 199, 0.3);
-        text-transform: uppercase;
-        z-index: 2;
+    .commodity-img-fallback {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 55%, #0284c7 130%);
     }
 
-    .favorite {
-        position: absolute;
-        top: 12px;
-        right: 12px;
-        width: 36px;
-        height: 36px;
-        background: rgba(255, 255, 255, 0.9);
-        backdrop-filter: blur(4px);
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 6;
-        cursor: pointer;
-        transition: all .3s ease;
+    .commodity-empty-state {
+        grid-column: 1 / -1;
+        padding: 48px 24px;
+        text-align: center;
         color: #64748b;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        background: #ffffff;
+        border: 1px dashed #cbd5e1;
+        border-radius: 16px;
     }
 
-    .favorite:hover, .favorite.active {
-        background: #ef4444;
-        color: #ffffff;
-        transform: scale(1.1);
+    .commodity-empty-state p {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
     }
 
     .commodity-info {
@@ -610,6 +593,7 @@
                 <form action="{{ route('komoditas.index') }}" method="GET" id="searchForm" class="search-box hero-animate delay-4">
                     <i class="fas fa-search"></i>
                     <input type="text" id="searchInput" name="search" autocomplete="off" value="{{ request('search') }}" placeholder="Cari komoditas, produk, atau negara tujuan...">
+                    <input type="hidden" name="sort" value="{{ $sort }}">
                     <button type="submit" class="search-btn">Cari</button>
                 </form>
                 
@@ -637,7 +621,7 @@
                 </div>
                 <div class="stat-info">
                     <div class="title">Total Komoditas</div>
-                    <div class="value">87</div>
+                    <div class="value">{{ $stats['totalKomoditas'] }}</div>
                     <div class="trend trend-purple">
                         <span style="font-size: 10px; margin-top: -1px;">▲</span>
                         Produk Unggulan
@@ -655,7 +639,7 @@
                 </div>
                 <div class="stat-info">
                     <div class="title">Negara Tujuan</div>
-                    <div class="value">45</div>
+                    <div class="value">{{ $stats['totalNegaraTujuan'] }}</div>
                     <div class="trend trend-orange">
                         <span style="font-size: 10px; margin-top: -1px;">▲</span>
                         Jangkauan Global
@@ -676,7 +660,7 @@
                 </div>
                 <div class="stat-info">
                     <div class="title">Komoditas Terlaris</div>
-                    <div class="value" style="font-size: 1.4rem; margin-top: 4px;">Kopi Arabika</div>
+                    <div class="value" style="font-size: 1.4rem; margin-top: 4px;">{{ $stats['komoditasTerlaris'] }}</div>
                     <div class="trend trend-green">
                         <span style="font-size: 10px; margin-top: -1px;">▲</span>
                         Nilai Ekspor Tertinggi
@@ -697,135 +681,52 @@
                         </svg>
                         <span class="text-gradient-section">Daftar Komoditas Ekspor Utama</span>
                     </h2>
-                    <span style="font-size:13px;color:#64748b;font-weight:600;">Jawa Timur</span>
-                </div>
 
-                <!-- FILTER BAR & SORTING -->
-                <div class="top-filter">
-                    <div class="category-list">
-                        <button class="category-btn active" data-category="all">
-                            <i class="fas fa-th-large"></i> Semua
-                        </button>
-                        <button class="category-btn" data-category="Pertanian">
-                            <i class="fas fa-seedling"></i> Pertanian
-                        </button>
-                        <button class="category-btn" data-category="Kelautan">
-                            <i class="fas fa-fish"></i> Kelautan
-                        </button>
-                        <button class="category-btn" data-category="Kerajinan">
-                            <i class="fas fa-chair"></i> Kerajinan
-                        </button>
-                        <button class="category-btn" data-category="Pangan">
-                            <i class="fas fa-utensils"></i> Pangan
-                        </button>
-                    </div>
-
-                    <select class="sort-select" id="sortSelect">
-                        <option value="default">Urutkan</option>
-                        <option value="az">A - Z</option>
-                        <option value="za">Z - A</option>
-                    </select>
+                    <form action="{{ route('komoditas.index') }}" method="GET" class="sort-form">
+                        <input type="hidden" name="search" value="{{ $search }}">
+                        <span class="sort-label">Urutkan</span>
+                        <span class="sort-select-wrap">
+                            <i class="fas fa-arrow-down-a-z sort-icon"></i>
+                            <select name="sort" class="sort-select" onchange="this.form.submit()">
+                                <option value="az" {{ $sort === 'az' ? 'selected' : '' }}>A - Z</option>
+                                <option value="za" {{ $sort === 'za' ? 'selected' : '' }}>Z - A</option>
+                            </select>
+                        </span>
+                    </form>
                 </div>
 
                 <!-- GRID KOMODITAS -->
                 <div class="commodity-grid" id="commodityGrid">
-                    
-                    <!-- CARD 1 -->
-                    <div class="commodity-card" data-category="Pertanian" data-title="Kopi Arabika Ijen">
-                        <div class="commodity-img-box">
-                            <span class="badge-category">Pertanian</span>
-                            <div class="favorite">
-                                <i class="far fa-heart"></i>
+                    @forelse ($produks as $produk)
+                        <div class="commodity-card">
+                            <div class="commodity-img-box">
+                                @if ($produk->gambar)
+                                    <img src="{{ $produk->gambar }}" alt="{{ $produk->nama_produk }}">
+                                @else
+                                    <div class="commodity-img-fallback"></div>
+                                @endif
                             </div>
-                            <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Kopi Arabika Ijen">
-                        </div>
-                        <div class="commodity-info">
-                            <h3 class="commodity-title">Kopi Arabika Ijen</h3>
-                            <div class="destination-label">Tujuan Ekspor Utama</div>
-                            <div class="commodity-destination">
-                                <span class="country-tag"><span class="fi fi-jp"></span> Jepang</span>
-                                <span class="country-tag"><span class="fi fi-us"></span> Amerika</span>
-                                <span class="country-tag"><span class="fi fi-de"></span> Jerman</span>
+                            <div class="commodity-info">
+                                <h3 class="commodity-title">{{ $produk->nama_produk }}</h3>
+                                <div class="destination-label">{{ $produk->totalNegaraTujuan }} Negara Tujuan</div>
+                                <div class="commodity-destination">
+                                    @foreach ($produk->top3Negara as $negara)
+                                        <span class="country-tag">
+                                            <span class="{{ $negara['flag_class'] }}"></span> {{ $negara['nama_negara_id'] }}
+                                        </span>
+                                    @endforeach
+                                </div>
+                                <a href="{{ route('komoditas.detail', ['id' => $produk->id]) }}" class="btn-card">
+                                    <span>Lihat Detail</span>
+                                    <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                                </a>
                             </div>
-                            <a href="{{ route('komoditas.detail', ['id' => 1]) }}" class="btn-card">
-                                <span>Lihat Detail</span>
-                                <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                            </a>
                         </div>
-                    </div>
-
-                    <!-- CARD 2 -->
-                    <div class="commodity-card" data-category="Kelautan" data-title="Udang Vaname Frozen">
-                        <div class="commodity-img-box">
-                            <span class="badge-category">Kelautan</span>
-                            <div class="favorite">
-                                <i class="far fa-heart"></i>
-                            </div>
-                            <img src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Udang Vaname Beku">
+                    @empty
+                        <div class="commodity-empty-state">
+                            <p>Tidak ada komoditas yang ditemukan{{ $search ? ' untuk pencarian "' . $search . '"' : '' }}.</p>
                         </div>
-                        <div class="commodity-info">
-                            <h3 class="commodity-title">Udang Vaname Frozen</h3>
-                            <div class="destination-label">Tujuan Ekspor Utama</div>
-                            <div class="commodity-destination">
-                                <span class="country-tag"><span class="fi fi-cn"></span> China</span>
-                                <span class="country-tag"><span class="fi fi-kr"></span> Korea</span>
-                                <span class="country-tag"><span class="fi fi-vn"></span> Vietnam</span>
-                            </div>
-                            <a href="{{ route('komoditas.detail', ['id' => 2]) }}" class="btn-card">
-                                <span>Lihat Detail</span>
-                                <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- CARD 3 -->
-                    <div class="commodity-card" data-category="Kerajinan" data-title="Furnitur Kayu Jati">
-                        <div class="commodity-img-box">
-                            <span class="badge-category">Kerajinan</span>
-                            <div class="favorite">
-                                <i class="far fa-heart"></i>
-                            </div>
-                            <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Kerajinan Kayu Jati">
-                        </div>
-                        <div class="commodity-info">
-                            <h3 class="commodity-title">Furnitur Kayu Jati</h3>
-                            <div class="destination-label">Tujuan Ekspor Utama</div>
-                            <div class="commodity-destination">
-                                <span class="country-tag"><span class="fi fi-nl"></span> Belanda</span>
-                                <span class="country-tag"><span class="fi fi-ae"></span> UEA</span>
-                                <span class="country-tag"><span class="fi fi-au"></span> Australia</span>
-                            </div>
-                            <a href="{{ route('komoditas.detail', ['id' => 3]) }}" class="btn-card">
-                                <span>Lihat Detail</span>
-                                <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- CARD 4 -->
-                    <div class="commodity-card" data-category="Pangan" data-title="Sarang Burung Walet">
-                        <div class="commodity-img-box">
-                            <span class="badge-category">Pangan</span>
-                            <div class="favorite">
-                                <i class="far fa-heart"></i>
-                            </div>
-                            <img src="https://images.unsplash.com/photo-1582284540020-8acbe03f4924?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sarang Burung Walet">
-                        </div>
-                        <div class="commodity-info">
-                            <h3 class="commodity-title">Sarang Burung Walet</h3>
-                            <div class="destination-label">Tujuan Ekspor Utama</div>
-                            <div class="commodity-destination">
-                                <span class="country-tag"><span class="fi fi-hk"></span> Hong Kong</span>
-                                <span class="country-tag"><span class="fi fi-sg"></span> Singapura</span>
-                                <span class="country-tag"><span class="fi fi-my"></span> Malaysia</span>
-                            </div>
-                            <a href="{{ route('komoditas.detail', ['id' => 4]) }}" class="btn-card">
-                                <span>Lihat Detail</span>
-                                <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                            </a>
-                        </div>
-                    </div>
-
+                    @endforelse
                 </div>
             </div>
         </div>
@@ -843,7 +744,7 @@
             const observerOptions = {
                 root: null,
                 rootMargin: '0px',
-                threshold: 0.15 
+                threshold: 0
             };
 
             const observer = new IntersectionObserver((entries, observer) => {
@@ -857,153 +758,6 @@
 
             const animatedElements = document.querySelectorAll('.scroll-animate');
             animatedElements.forEach(el => observer.observe(el));
-
-            // ==========================================
-            // 2. TOGGLE FAVORITE
-            // ==========================================
-            const favoriteBtns = document.querySelectorAll('.favorite');
-            favoriteBtns.forEach(btn => {
-                btn.addEventListener('click', function () {
-                    this.classList.toggle('active');
-                    const icon = this.querySelector('i');
-                    if (this.classList.contains('active')) {
-                        icon.classList.remove('far');
-                        icon.classList.add('fas');
-                    } else {
-                        icon.classList.remove('fas');
-                        icon.classList.add('far');
-                    }
-                });
-            });
-
-            // ==========================================
-            // 3. FITUR PENCARIAN & FILTER KATEGORI (Real-time)
-            // ==========================================
-            const searchInput = document.getElementById('searchInput');
-            const searchForm = document.getElementById('searchForm');
-            const statsGrid = document.getElementById('statsGrid');
-            const categoryBtns = document.querySelectorAll('.category-btn');
-            const cards = document.querySelectorAll('.commodity-card');
-            
-            let currentCategory = 'all';
-
-            // Mencegah form melakukan submit ulang halaman
-            searchForm.addEventListener('submit', function (e) {
-                e.preventDefault();
-                applyFilters();
-            });
-
-            // Deteksi pengetikan (live search)
-            searchInput.addEventListener('input', function () {
-                const query = this.value.toLowerCase().trim();
-
-                // 1. Sembunyikan/Tampilkan stats-grid berdasarkan input
-                if (query.length > 0) {
-                    statsGrid.style.display = 'none';
-                    statsGrid.style.marginTop = '0px'; 
-                } else {
-                    statsGrid.style.display = 'grid'; 
-                }
-
-                // 2. Cek kecocokan teks pencarian (query) dengan nama kategori jika minimal 3 huruf
-                let matchedCategory = 'all'; // Default ke 'all' (Semua)
-                
-                if (query.length >= 3) {
-                    categoryBtns.forEach(btn => {
-                        const catName = btn.getAttribute('data-category').toLowerCase();
-                        // Jika input user adalah bagian dari nama kategori (misal "kel" ada di "kelautan")
-                        if (catName !== 'all' && catName.includes(query)) {
-                            matchedCategory = btn.getAttribute('data-category');
-                        }
-                    });
-                }
-
-                // 3. Update styling tombol kategori (Nge-bold yang aktif)
-                categoryBtns.forEach(b => b.classList.remove('active'));
-                const targetBtn = document.querySelector(`.category-btn[data-category="${matchedCategory}"]`);
-                if (targetBtn) {
-                    targetBtn.classList.add('active');
-                }
-                
-                // 4. Update state kategori yang aktif saat ini
-                currentCategory = matchedCategory;
-
-                // 5. Jalankan filter untuk menyembunyikan/menampilkan card
-                applyFilters();
-            });
-
-            // Filter Kategori saat tombol (button) diklik manual
-            categoryBtns.forEach(btn => {
-                btn.addEventListener('click', function () {
-                    categoryBtns.forEach(b => b.classList.remove('active'));
-                    this.classList.add('active');
-                    currentCategory = this.getAttribute('data-category');
-                    
-                    // Kosongkan kotak pencarian jika tombol diklik manual
-                    searchInput.value = '';
-                    statsGrid.style.display = 'grid';
-                    
-                    applyFilters();
-                });
-            });
-
-            // Fungsi utama untuk memfilter card berdasarkan Kategori DAN Pencarian
-            function applyFilters() {
-                const query = searchInput.value.toLowerCase().trim();
-
-                cards.forEach(card => {
-                    const cardCategory = card.getAttribute('data-category');
-                    // Mengambil teks dari seluruh isi card agar bisa mencari berdasarkan nama, negara tujuan, dll
-                    const textContent = card.innerText.toLowerCase(); 
-
-                    const matchesCategory = (currentCategory === 'all' || cardCategory === currentCategory);
-                    const matchesSearch = (query === '' || textContent.includes(query));
-
-                    // Tampilkan hanya jika cocok dengan kategori terpilih dan kata kunci pencarian
-                    if (matchesCategory && matchesSearch) {
-                        card.style.display = 'flex';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-            }
-
-            // Jalankan filter saat halaman pertama kali dimuat (jika ada input tersisa)
-            if (searchInput.value.trim().length >= 3) {
-                statsGrid.style.display = 'none';
-                
-                let matched = 'all';
-                categoryBtns.forEach(btn => {
-                    const cat = btn.getAttribute('data-category').toLowerCase();
-                    if (cat !== 'all' && cat.includes(searchInput.value.toLowerCase().trim())) {
-                        matched = btn.getAttribute('data-category');
-                    }
-                });
-                categoryBtns.forEach(b => b.classList.remove('active'));
-                document.querySelector(`.category-btn[data-category="${matched}"]`).classList.add('active');
-                currentCategory = matched;
-
-                applyFilters();
-            }
-            
-            // ==========================================
-            // 4. SORTING A-Z / Z-A
-            // ==========================================
-            const sortSelect = document.getElementById('sortSelect');
-            const grid = document.getElementById('commodityGrid');
-
-            sortSelect.addEventListener('change', function () {
-                const val = this.value;
-                const cardsArray = Array.from(cards);
-
-                if (val === 'az') {
-                    cardsArray.sort((a, b) => a.getAttribute('data-title').localeCompare(b.getAttribute('data-title')));
-                } else if (val === 'za') {
-                    cardsArray.sort((a, b) => b.getAttribute('data-title').localeCompare(a.getAttribute('data-title')));
-                }
-
-                cardsArray.forEach(card => grid.appendChild(card));
-            });
         });
     </script>
 @endpush

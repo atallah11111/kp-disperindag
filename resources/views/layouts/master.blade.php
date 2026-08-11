@@ -138,7 +138,7 @@ footer {
         <div class="header-inner">
             <div class="logo-box">
                 <img src="{{ asset('/images/jatimprov.png') }}" alt="Pemprov Jatim" class="logo-img" />
-                <img src="{{ asset('/images/logo-melesat-putih-fix.png') }}" alt="Jatim Melesat" class="logo-img" />
+                <img src="{{ asset('/images/logo-melesat-putih-final.png') }}" alt="Jatim Melesat" class="logo-img" />
             </div>
             
             <nav>

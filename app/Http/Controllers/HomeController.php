@@ -122,24 +122,9 @@ class HomeController extends Controller
                 ];
             });
 
-        $limitedAgendas = Agenda::all()
-            ->filter(function ($agenda) {
-                try {
-                    return Carbon::parse($agenda->tanggal)->startOfDay() >= Carbon::today();
-                } catch (\Exception) {
-                    return false;
-                }
-            })
-            ->sortBy(function ($agenda) {
-                try {
-                    return Carbon::parse($agenda->tanggal)->timestamp;
-                } catch (\Exception) {
-                    return PHP_INT_MAX;
-                }
-            })
-            ->take(4);
+        $limitedAgendas = Agenda::orderBy('id', 'desc')->take(4)->get();
 
-        return view('public.dashboard', compact(
+        return view('public.dashboardd', compact(
             'years',
             'latestYear',
             'latestMonth',

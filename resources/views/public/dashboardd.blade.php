@@ -711,7 +711,7 @@
         border: 1px solid #e2e8f0;
     }
 
-    /* === MODAL POSTER AGENDA STYLES === */
+    /* === MODAL POSTER AGENDA STYLES (DIPERBARUI) === */
     .agenda-modal {
         display: none;
         position: fixed;
@@ -735,66 +735,95 @@
     .agenda-modal-content {
         background: #ffffff;
         border-radius: 20px;
-        padding: 28px;
         width: 90%;
         max-width: 450px;
+        max-height: 85vh; /* Cegah bablas ke bawah layar */
         position: relative;
         transform: scale(0.8) translateY(20px);
         transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden; /* Potong sudut gambar mengikuti border-radius */
     }
 
     .agenda-modal.show .agenda-modal-content {
         transform: scale(1) translateY(0);
     }
 
+    /* Tombol Close Modern & Melayang */
     .close-modal-btn {
         position: absolute;
-        top: 16px;
-        right: 20px;
-        color: #94a3b8;
-        font-size: 28px;
+        top: 14px;
+        right: 14px;
+        background: rgba(15, 23, 42, 0.5);
+        color: #ffffff;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
         font-weight: bold;
         cursor: pointer;
         line-height: 1;
-        transition: color 0.2s;
+        transition: all 0.2s;
+        z-index: 10;
+        backdrop-filter: blur(4px);
     }
 
     .close-modal-btn:hover {
-        color: #ef4444;
+        background: #ef4444;
+        transform: scale(1.1);
     }
 
     .modal-poster-img {
         width: 100%;
-        height: auto;
-        border-radius: 12px;
-        margin-bottom: 20px;
-        box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.1);
+        height: 220px; /* Tinggi gambar dibuat statis agar rapi */
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+
+    /* Area Teks yang Bisa di-Scroll */
+    .modal-scroll-area {
+        padding: 24px 28px;
+        overflow-y: auto;
+    }
+
+    /* Modifikasi Scrollbar agar lebih tipis */
+    .modal-scroll-area::-webkit-scrollbar {
+        width: 6px;
+    }
+    .modal-scroll-area::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
     }
 
     .modal-agenda-title {
-        font-size: 1.25rem;
+        font-size: 1.15rem; /* Disesuaikan agar judul panjang tidak penuh */
         font-weight: 800;
         color: #0f172a;
-        margin-bottom: 8px;
-        line-height: 1.3;
+        margin-bottom: 12px;
+        line-height: 1.4;
     }
 
     .modal-agenda-date {
         display: inline-block;
         background: #eff6ff;
         color: #2563eb;
-        padding: 4px 12px;
+        padding: 6px 14px;
         border-radius: 6px;
         font-size: 0.75rem;
-        font-weight: 600;
-        margin-bottom: 12px;
+        font-weight: 700;
+        margin-bottom: 14px;
     }
 
     .modal-agenda-desc {
         font-size: 0.95rem;
         color: #475569;
         line-height: 1.6;
+        text-align: justify;
     }
 
     /* === DROPDOWN KUSTOM === */
@@ -1071,6 +1100,17 @@
         box-shadow: 0 4px 12px rgba(234, 88, 12, 0.2);
     }
 
+    /* =========================================================
+       🛠️ CSS TAMBAHAN UNTUK RENDER MARKDOWN/HTML CHATBOT
+       ========================================================= */
+    .chat-message p { margin: 0 0 8px 0; }
+    .chat-message p:last-child { margin-bottom: 0; }
+    .chat-message strong, .chat-message b { color: #ea580c; font-weight: 800; }
+    .chat-message ul, .chat-message ol { margin: 8px 0; padding-left: 20px; }
+    .chat-message li { margin-bottom: 4px; }
+    .chat-message a { color: #3b82f6; text-decoration: underline; font-weight: 600; }
+    .message-human p, .message-human strong, .message-human b { color: #ffffff; }
+
     /* ANIMASI TYPING DOTS (MENUNGGU RESPON AI) */
     .typing-dots {
         display: flex;
@@ -1333,7 +1373,7 @@
                     </div>
                     <div class="agenda-content-box">
                         <h4>{{ $agenda->judul }}</h4>
-                        <span class="agenda-hint">🔍 Klik untuk lihat detail</span>
+                        <span class="agenda-hint">Klik untuk lihat detail</span>
                     </div>
                 </div>
                 @empty
@@ -1351,7 +1391,7 @@
             <div class="section-header" style="margin-bottom: 20px;">
                 <h2>
                     <span class="map-header-title">
-                        📍 Peta Pasar Potensial Global
+                        Peta Pasar Potensial Global
                     </span>
                 </h2>
                 <a href="#" class="link">Lihat Semua ➜</a>
@@ -1387,14 +1427,21 @@
     </div>
 </div>
 
-<!-- MODAL HTML -->
+<!-- MODAL HTML (DIPERBARUI UNTUK MENCEGAH BABLAS) -->
 <div id="agendaModal" class="agenda-modal">
     <div class="agenda-modal-content">
+        <!-- Tombol Close Melayang di atas gambar -->
         <span class="close-modal-btn" id="closeModalBtn">&times;</span>
+        
+        <!-- Gambar menjadi Header Modal -->
         <img id="modalPosterImg" src="" alt="Poster Agenda" class="modal-poster-img" />
-        <h3 id="modalAgendaTitle" class="modal-agenda-title">Judul Agenda</h3>
-        <div id="modalAgendaDate" class="modal-agenda-date">Tanggal</div>
-        <p id="modalAgendaDesc" class="modal-agenda-desc">Deskripsi lengkap agenda akan tampil di sini.</p>
+        
+        <!-- Area Scroll Khusus Teks -->
+        <div class="modal-scroll-area">
+            <div id="modalAgendaDate" class="modal-agenda-date">Tanggal</div>
+            <h3 id="modalAgendaTitle" class="modal-agenda-title">Judul Agenda</h3>
+            <p id="modalAgendaDesc" class="modal-agenda-desc">Deskripsi lengkap agenda akan tampil di sini.</p>
+        </div>
     </div>
 </div>
 
@@ -1434,8 +1481,6 @@
     <div class="chat-suggestions">
         <button class="suggestion-btn" onclick="askQuestion('Syarat Ekspor')">Syarat Ekspor</button>
         <button class="suggestion-btn" onclick="askQuestion('Komoditas Unggulan')">Komoditas Unggulan</button>
-        <button class="suggestion-btn" onclick="askQuestion('Cara Cari Buyer')">Cara Cari Buyer</button>
-        <button class="suggestion-btn" onclick="askQuestion('Negara Tujuan')">Negara Tujuan</button>
         <button class="suggestion-btn" onclick="askQuestion('Cek HS Code')">Cek HS Code</button>
     </div>
 
@@ -1456,6 +1501,8 @@
 <!-- LIBRARY SCRIPT UNTUK CHART & MAP -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<!-- LIBRARY MARKED.JS UNTUK RENDER MARKDOWN/HTML CHATBOT -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
 <!-- SCRIPT UTAMA -->
 <script>
@@ -1878,9 +1925,9 @@
             const typingId = showTypingIndicator();
 
             try {
-                // 3. Kirim permintaan via AJAX ke backend Laravel
+                // 3. Kirim permintaan via AJAX ke backend Laravel (MENGGUNAKAN RELATIVE ROUTE)
                 const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
-                const response = await fetch("{{ route('chatbot.ask') }}", {
+                const response = await fetch("{{ route('chatbot.ask', [], false) }}", {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -1943,13 +1990,36 @@
             appendMessage('ai', fallbackHTML);
         }
 
+        // ==========================================
+        // 🛠️ FUNGSI PEMBANTU UNTUK RENDER HTML/MARKDOWN
+        // ==========================================
+        function decodeHTML(html) {
+            var txt = document.createElement("textarea");
+            txt.innerHTML = html;
+            return txt.value;
+        }
+
         function appendMessage(sender, text) {
             const chatBody = document.getElementById('chatBody');
             const msgDiv = document.createElement('div');
             msgDiv.className = `chat-message message-${sender}`;
-            msgDiv.innerHTML = text;
-            chatBody.appendChild(msgDiv);
             
+            // Lakukan decoding terlebih dahulu untuk menghindari HTML Entity (misal &lt; menjadi <)
+            let cleanText = decodeHTML(text);
+
+            // Cek apakah pesan berasal dari AI dan library Marked.js sudah ter-load
+            if (sender === 'ai' && typeof marked !== 'undefined') {
+                // Menghilangkan bungkus blok tag HTML (```html ... ```) jika AI memberikannya
+                cleanText = cleanText.replace(/```html\n?/g, '').replace(/```\n?/g, '');
+                
+                // Konversi Markdown menjadi elemen HTML
+                msgDiv.innerHTML = marked.parse(cleanText);
+            } else {
+                // Jika dari user (human), atau jika marked tidak ditemukan, render teks aslinya
+                msgDiv.innerHTML = cleanText;
+            }
+            
+            chatBody.appendChild(msgDiv);
             chatBody.scrollTop = chatBody.scrollHeight;
         }
     });

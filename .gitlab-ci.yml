@@ -3,19 +3,13 @@ stages:
 
 deploy_ftp:
   stage: deploy
-  image: alpine:latest # Menggunakan OS Linux yang sangat ringan dan cepat
+  image: alpine:latest
   only:
-    - main #
+    - main
   
   before_script:
     - apk update
     - apk add lftp
 
   script:
-    - lftp -c "set ftp:ssl-allow no;
-      open -u $FTP_USERNAME,$FTP_PASSWORD $FTP_SERVER;
-      mirror -Rnv 
-      --exclude '.git/' 
-      --exclude '.gitlab-ci.yml' 
-      --exclude 'node_modules/' 
-      ./ melesat.indagjatim.com/;"
+    - lftp -c "set ftp:ssl-allow no; open -u $FTP_USERNAME,$FTP_PASSWORD $FTP_SERVER; mirror -Rnv --exclude '.git/' --exclude '.gitlab-ci.yml' --exclude 'node_modules/' ./ melesat.indagjatim.com/;"

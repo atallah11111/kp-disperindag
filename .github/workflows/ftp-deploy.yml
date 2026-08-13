@@ -1,0 +1,35 @@
+name: Deploy to CWP via FTP
+
+# Action ini akan berjalan setiap kali ada push ke branch main
+on:
+  push:
+    branches:
+      - main # Ubah ke 'master' jika branch utama Anda bernama master
+
+jobs:
+  ftp-deploy:
+    name: Deploy via FTP
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout Kode
+        uses: actions/checkout@v4
+      
+      # (Opsional) Jika proyek Anda butuh di-build dulu (misal: Vue, React, Laravel)
+      # letakkan perintah build di sini sebelum upload FTP.
+        
+      - name: Sync files via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          # Jika FTP Anda langsung mengarah ke public_html, biarkan "./" 
+          # Tapi jika FTP Anda mengarah ke root /home/user/, ubah server-dir ke folder tujuan, contoh: "/public_html/"
+          server-dir: ./
+          # Pengecualian: Daftar file/folder yang TIDAK ikut dikirim ke server (misal: folder git, dokumentasi)
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            README.md
